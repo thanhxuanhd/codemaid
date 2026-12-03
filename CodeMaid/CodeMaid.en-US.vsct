@@ -219,7 +219,7 @@
       <Button guid="GuidCodeMaidMenuSet" id="CmdIDCodeMaidOptions" priority="0x0100" type="Button">
         <Icon guid="GuidImageOptions" id="IconOptions" />
         <Strings>
-          <ButtonText>&amp;Options...</ButtonText>
+          <ButtonText>&amp;Options</ButtonText>
         </Strings>
       </Button>
 
@@ -302,7 +302,7 @@
       <Button guid="GuidCodeMaidMenuSet" id="CmdIDCodeMaidSpadeOptions" priority="0x0100" type="Button">
         <Icon guid="GuidImageOptions" id="IconOptions" />
         <Strings>
-          <ButtonText>&amp;Options...</ButtonText>
+          <ButtonText>&amp;Options</ButtonText>
         </Strings>
       </Button>
 

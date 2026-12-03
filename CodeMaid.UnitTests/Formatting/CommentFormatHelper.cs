@@ -28,7 +28,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
             string prefix,
             Action<FormatterOptions> options = null)
         {
-            var result = CodeComment.Format(text, prefix, options);
+            string result = CodeComment.Format(text, prefix, options);
             Assert.AreEqual(expected ?? text, result);
             return result;
         }

@@ -1,4 +1,5 @@
 using Microsoft.VisualStudio.Shell;
+using Microsoft.Xaml.Behaviors;
 using SteveCadwallader.CodeMaid.Helpers;
 using SteveCadwallader.CodeMaid.Logic.Reorganizing;
 using SteveCadwallader.CodeMaid.Model.CodeItems;
@@ -12,7 +13,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Interactivity;
+using System.Windows.Threading;
 
 namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
 {
@@ -91,7 +92,7 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
         /// <returns>The coerced value.</returns>
         private static object OnCoerceScaleFactor(DependencyObject obj, object basevalue)
         {
-            var value = (double)basevalue;
+            double value = (double)basevalue;
 
             value = Math.Max(0.2, value);
             value = Math.Min(5.0, value);
@@ -134,8 +135,8 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
         {
             if (Keyboard.Modifiers == ModifierKeys.Control && e.Delta != 0)
             {
-                var steps = e.Delta / 120;
-                var percentage = 1 + (0.05 * steps);
+                int steps = e.Delta / 120;
+                double percentage = 1 + (0.05 * steps);
 
                 ScaleFactor *= percentage;
                 e.Handled = true;
@@ -459,7 +460,7 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
         private static DropPosition GetDropPosition(DragEventArgs e, BaseCodeItem targetItem, TreeViewItem targetElement)
         {
             var header = targetElement.Template.FindName("PART_HeaderBorder", targetElement) as FrameworkElement;
-            var targetHeight = header?.ActualHeight ?? targetElement.ActualHeight;
+            double targetHeight = header?.ActualHeight ?? targetElement.ActualHeight;
             var dropPoint = e.GetPosition(targetElement);
             bool canDropOn = targetItem is ICodeItemParent;
 
@@ -528,8 +529,9 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
             var viewModel = ViewModel;
             if (codeItem == null || viewModel == null || codeItem.StartOffset <= 0) return;
 
-            Dispatcher.BeginInvoke(
-                new Action(() => TextDocumentHelper.MoveToCodeItem(viewModel.Document, codeItem, Settings.Default.Digging_CenterOnWhole)));
+            UIThreadHelper.Post(viewModel.Package?.JoinableTaskFactory ?? ThreadHelper.JoinableTaskFactory, Dispatcher, DispatcherPriority.Normal,
+                () => TextDocumentHelper.MoveToCodeItem(viewModel.Document, codeItem, Settings.Default.Digging_CenterOnWhole),
+                "CodeMaid/Spade/JumpToCodeItem");
         }
 
         /// <summary>
@@ -549,8 +551,9 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
             var viewModel = ViewModel;
             if (codeItem == null || viewModel == null || codeItem.StartOffset <= 0) return;
 
-            Dispatcher.BeginInvoke(
-                new Action(() => TextDocumentHelper.SelectCodeItem(viewModel.Document, codeItem)));
+            UIThreadHelper.Post(viewModel.Package?.JoinableTaskFactory ?? ThreadHelper.JoinableTaskFactory, Dispatcher, DispatcherPriority.Normal,
+                () => TextDocumentHelper.SelectCodeItem(viewModel.Document, codeItem),
+                "CodeMaid/Spade/SelectCodeItem");
         }
 
         /// <summary>
@@ -569,7 +572,7 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
 
                         menuCommandService.ShowContextMenu(contextMenuCommandID, (int)point.X, (int)point.Y);
                     }
-                });
+                }).FileAndForget("CodeMaid/Spade/ShowContextMenu");
             }
         }
 

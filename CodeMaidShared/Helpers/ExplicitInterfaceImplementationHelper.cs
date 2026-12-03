@@ -27,8 +27,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
             }
 
             // Otherwise, look for the element name with a preceding dot.
-            var declaration = CodeElementHelper.GetEventDeclaration(codeEvent);
-            var matchString = @"\." + codeEvent.Name;
+            string declaration = CodeElementHelper.GetEventDeclaration(codeEvent);
+            string matchString = @"\." + codeEvent.Name;
 
             return RegexNullSafe.IsMatch(declaration, matchString);
         }
@@ -47,8 +47,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
             }
 
             // Otherwise, look for the element name with a preceding dot.
-            var declaration = CodeElementHelper.GetMethodDeclaration(codeFunction);
-            var matchString = @"\." + codeFunction.Name;
+            string declaration = CodeElementHelper.GetMethodDeclaration(codeFunction);
+            string matchString = @"\." + codeFunction.Name;
 
             return RegexNullSafe.IsMatch(declaration, matchString);
         }
@@ -67,8 +67,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
             }
 
             // Otherwise, look for the element name with a preceding dot.
-            var declaration = CodeElementHelper.GetPropertyDeclaration(codeProperty);
-            var matchString = @"\." + codeProperty.Name;
+            string declaration = CodeElementHelper.GetPropertyDeclaration(codeProperty);
+            string matchString = @"\." + codeProperty.Name;
 
             return RegexNullSafe.IsMatch(declaration, matchString);
         }

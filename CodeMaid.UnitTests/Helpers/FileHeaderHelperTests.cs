@@ -43,9 +43,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase(CodeLanguage.VisualBasic, "' some PowerShell test header\r\n")]
         public void GetHeaderLengthLanguage(CodeLanguage language, string text)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(language, text);
+            int headerLength = FileHeaderHelper.GetHeaderLength(language, text);
 
-            Assert.IsTrue(headerLength > 0, $"Expecting value > 0, found {headerLength}");
+            Assert.That(headerLength > 0, Is.True, $"Expecting value > 0, found {headerLength}");
         }
 
         [TestCase(CodeLanguage.CSharp, "# some CSharp test header\r\n")]
@@ -65,9 +65,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase(CodeLanguage.VisualBasic, "// some PowerShell test header\r\n")]
         public void GetHeaderLengthLanguageWithWrongTags(CodeLanguage language, string text)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(language, text);
+            int headerLength = FileHeaderHelper.GetHeaderLength(language, text);
 
-            Assert.IsTrue(headerLength == 0, $"Expecting 0, found {headerLength}");
+            Assert.That(headerLength == 0, Is.True, $"Expecting 0, found {headerLength}");
         }
 
         [TestCase("/* */", "/*", "*/")]
@@ -80,19 +80,19 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("(* ~~~~ \r\n ~~ \r\n  Copyright © 2021 \r\n ~~ \r\n ~~~~ *)", "(*", "*)")]
         public void GetHeaderLengthMultiLine(string text, string tagStart, string tagEnd)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, false);
-            var expectedLength = text.Length - Regex.Matches(text, Environment.NewLine).Count + 1;
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, false);
+            int expectedLength = text.Length - Regex.Matches(text, Environment.NewLine).Count + 1;
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("using System;\r\n/* */", "/*", "*/", 6)]
         [TestCase("using EnvDTE;\r\nusing System;\r\nusing SteveCadwallader.CodeMaid.Helpers;\r\n/* \r\n   Copyright © 2021 \r\n */", "/*", "*/", 29)]
         public void GetHeaderLengthMultiLineSkipUsings(string text, string tagStart, string tagEnd, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, true);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, true);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("\r\n/* */", "/*", "*/")]
@@ -100,19 +100,19 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("\r\n\r\n<!-- -->", "<!--", "-->")]
         public void GetHeaderLengthMultiLineWithEmptyLines(string text, string tagStart, string tagEnd)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, false);
-            var expectedLength = text.Length - Regex.Matches(text, Environment.NewLine).Count + 1;
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, false);
+            int expectedLength = text.Length - Regex.Matches(text, Environment.NewLine).Count + 1;
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("using EnvDTE;\r\nusing System;\r\nusing SteveCadwallader.CodeMaid.Helpers;\r\n\r\n\r\n/* \r\n   Copyright © 2021 \r\n */", "/*", "*/", 29)]
         [TestCase("using System;\r\n\r\n<!-- -->", "<!--", "-->", 9)]
         public void GetHeaderLengthMultiLineWithEmptyLinesSkipUsings(string text, string tagStart, string tagEnd, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, true);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, true);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("", "/*", "*/")]
@@ -122,9 +122,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("*/           ", "/*", "*/")]
         public void GetHeaderLengthMultiLineZero(string text, string tagStart, string tagEnd)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, false);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, false);
 
-            Assert.IsTrue(headerLength == 0, $"Expecting 0, found {headerLength}");
+            Assert.That(headerLength == 0, Is.True, $"Expecting 0, found {headerLength}");
         }
 
         [TestCase("using System;", "/*", "*/")]
@@ -133,9 +133,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("using System;\r\n*/           ", "/*", "*/")]
         public void GetHeaderLengthMultiLineZeroSkipUsings(string text, string tagStart, string tagEnd)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, true);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tagStart, tagEnd, true);
 
-            Assert.IsTrue(headerLength == 0, $"Expecting 0, found {headerLength}");
+            Assert.That(headerLength == 0, Is.True, $"Expecting 0, found {headerLength}");
         }
 
         [TestCase("//", "// header fdsfndksjnfe\r\n")]
@@ -146,19 +146,19 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("'", "' ==============\r\n' some text\r\n'   Copyright !\r\n' ==============\r\n")]
         public void GetHeaderLengthMultiSingleLine(string tag, string text)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tag, false);
-            var expectedLength = text.Length - Regex.Matches(text, Environment.NewLine).Count;
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tag, false);
+            int expectedLength = text.Length - Regex.Matches(text, Environment.NewLine).Count;
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("//", "using System;\r\n// header\r\nnamespace ", 11)]
         [TestCase("//", "using System;\r\n// header I\r\n// header II\r\nnamespace ", 26)]
         public void GetHeaderLengthMultiSingleLineSkipUsings(string tag, string text, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tag, true);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tag, true);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("//", "//  header \r\nnamespace\r\npublic class Test\r\n", 12)]
@@ -167,9 +167,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("'", "' some header\r\nnamespace\r\npublic class Test\r\n", 14)]
         public void GetHeaderLengthMultiSingleLineWithCode(string tag, string text, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tag, false);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tag, false);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("//", "using System;\r\n\r\n//  header \r\nnamespace System.Windows;\r\npublic class Test\r\n", 13)]
@@ -177,9 +177,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("//", "using System;\r\n\r\n//  header \r\n[assembly: AssemblyTitle(\"SteveCadwallader.CodeMaid.UnitTests\")]\r\nnamespace ", 13)]
         public void GetHeaderLengthMultiSingleLineWithCodeSkipUsings(string tag, string text, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tag, true);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tag, true);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("//", "\r\n//  header \r\n// header\r\nnamespace\r\n//not header\r\n public class Test\r\n", 23)]
@@ -188,18 +188,18 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("'", "\r\n' some header\r\nnamespace\r\npublic class Test\r\n", 15)]
         public void GetHeaderLengthMultiSingleLineWithEmptyLines(string tag, string text, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tag, false);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tag, false);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("//", "using System;\r\n\r\n\r\n//  header \r\n// header\r\nnamespace \r\n//not header\r\n public class Test\r\n", 23)]
         [TestCase("//", "using EnvDTE;\r\nusing System;\r\nusing SteveCadwallader.CodeMaid.Helpers;\r\n//  header \r\n// more header \r\n namespace System.Text;\r\n{\r\n", 29)]
         public void GetHeaderLengthMultiSingleLineWithEmptyLinesSkipUsings(string tag, string text, int expectedLength)
         {
-            var headerLength = FileHeaderHelper.GetHeaderLength(text, tag, true);
+            int headerLength = FileHeaderHelper.GetHeaderLength(text, tag, true);
 
-            Assert.IsTrue(headerLength == expectedLength, $"Expecting {expectedLength}, found {headerLength}");
+            Assert.That(headerLength == expectedLength, Is.True, $"Expecting {expectedLength}, found {headerLength}");
         }
 
         [TestCase("using ", "", "", 0)]
@@ -209,9 +209,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
         [TestCase("using ", "using System;\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\nusing System.Collections;\r\n\r\nnamespace CodeMaid", "namespace ", 10)]
         public void GetNbLinesToSkip(string patternToFind, string text, string limit, int expectedNbLines)
         {
-            var nbLines = FileHeaderHelper.GetNbLinesToSkip(patternToFind, text, new List<string>() { limit });
+            int nbLines = FileHeaderHelper.GetNbLinesToSkip(patternToFind, text, new List<string>() { limit });
 
-            Assert.IsTrue(nbLines == expectedNbLines, $"Expecting {expectedNbLines}, found {expectedNbLines}");
+            Assert.That(nbLines == expectedNbLines, Is.True, $"Expecting {expectedNbLines}, found {expectedNbLines}");
         }
     }
 }

@@ -1,0 +1,319 @@
+<UserControl x:Class="SteveCadwallader.CodeMaid.UI.Dialogs.Options.OptionsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
+        xmlns:local="clr-namespace:SteveCadwallader.CodeMaid.UI.Dialogs.Options"
+        xmlns:platformUI="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0"
+        xmlns:shell="clr-namespace:Microsoft.VisualStudio.Shell.Styles;assembly=Microsoft.VisualStudio.Shell.Styles"
+        xmlns:imaging="clr-namespace:Microsoft.VisualStudio.Imaging;assembly=Microsoft.VisualStudio.Imaging"
+        xmlns:catalog="clr-namespace:Microsoft.VisualStudio.Imaging;assembly=Microsoft.VisualStudio.ImageCatalog"
+        xmlns:theming="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Imaging"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:ui="clr-namespace:SteveCadwallader.CodeMaid.UI"
+        xmlns:cnv="clr-namespace:SteveCadwallader.CodeMaid.UI.Converters"
+        xmlns:p="clr-namespace:SteveCadwallader.CodeMaid.Properties"
+        ui:VsTheme.UseVsTheme="True"
+        d:DataContext="{d:DesignInstance local:OptionsViewModel, IsDesignTimeCreatable=False}"
+        d:DesignHeight="720" d:DesignWidth="1100">
+    <!--
+        The CodeMaid Options document tab, laid out like Visual Studio's own Tools > Options:
+        a searchable page tree on the left, the selected page on the right, and the settings
+        actions in a bar along the bottom. Changes are kept until Save or Discard changes.
+    -->
+    <DockPanel>
+        <!-- Command bar: settings file actions on the left, pending change actions on the right. -->
+        <Border DockPanel.Dock="Bottom" Style="{DynamicResource CodeMaidDialogFooterStyle}">
+            <DockPanel LastChildFill="False">
+                <Button DockPanel.Dock="Left" Style="{DynamicResource CodeMaidDialogButtonStyle}" Content="{x:Static p:Resources.ResetToDefaults}" Command="{Binding ResetToDefaultsCommand}" />
+                <Button DockPanel.Dock="Left" Margin="8,0,0,0" Style="{DynamicResource CodeMaidDialogButtonStyle}" Content="{x:Static p:Resources.Export}" Command="{Binding ExportCommand}" />
+                <Button DockPanel.Dock="Left" Margin="8,0,0,0" Style="{DynamicResource CodeMaidDialogButtonStyle}" Content="{x:Static p:Resources.Import}" Command="{Binding ImportCommand}" />
+
+                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Style="{DynamicResource CodeMaidAccentButtonStyle}" Content="{x:Static p:Resources.Save}" Command="{Binding SaveCommand}">
+                    <Button.ToolTip>
+                        <ToolTip Content="{Binding ActiveSettingsPath}" ContentStringFormat="{x:Static p:Resources.OptionsWillBeSavedToFormat}" />
+                    </Button.ToolTip>
+                </Button>
+                <Button DockPanel.Dock="Right" Style="{DynamicResource CodeMaidDialogButtonStyle}" Content="{x:Static p:Resources.DiscardChanges}" Command="{Binding DiscardChangesCommand}" />
+
+                <!-- Pending changes indicator, so it is clear the tab holds unsaved edits. -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,16,0" VerticalAlignment="Center"
+                            Visibility="{Binding HasChanges, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}">
+                    <imaging:CrispImage Width="16" Height="16" Margin="0,0,6,0" Moniker="{x:Static catalog:KnownMonikers.StatusWarning}" />
+                    <TextBlock Text="{x:Static p:Resources.UnsavedChanges}" VerticalAlignment="Center" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Header: which settings are being edited, and the switch between user and solution settings. -->
+        <!--
+            The tab caption already reads "CodeMaid Options", so like VS Tools > Options there is
+            no large title here: only the settings scope, at the environment font size.
+        -->
+        <Border DockPanel.Dock="Top" Padding="12,8,12,8" BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource {x:Static platformUI:ThemedDialogColors.SectionDividerBrushKey}}">
+            <ContentControl Content="{Binding}" Focusable="False">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" VerticalAlignment="Center"
+                                        Command="{Binding SwitchSettingsCommand}"
+                                        Content="{Binding InactiveSettingsName}"
+                                        ContentStringFormat="{x:Static p:Resources.OptionsSwitchToFormat}"
+                                        Visibility="{Binding IsEnabled, RelativeSource={RelativeSource Self}, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}" />
+
+                                <imaging:CrispImage Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center" Moniker="{x:Static catalog:KnownMonikers.Settings}" />
+                                <TextBlock Text="{Binding ActiveSettingsName}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+
+                            <!-- Solution-specific settings override the user settings; make that visible. -->
+                            <Border x:Name="solutionSettingsNotice" Margin="0,8,0,0" Padding="8,6" BorderThickness="1" Visibility="Collapsed"
+                                    Background="{DynamicResource {x:Static platformUI:InfoBarColors.InfoBarBackgroundBrushKey}}"
+                                    BorderBrush="{DynamicResource {x:Static platformUI:InfoBarColors.InfoBarBorderBrushKey}}"
+                                    theming:ImageThemingUtilities.ImageBackgroundColor="{DynamicResource {x:Static platformUI:InfoBarColors.InfoBarBackgroundColorKey}}">
+                                <DockPanel>
+                                    <imaging:CrispImage Width="16" Height="16" Margin="0,0,8,0" Moniker="{x:Static catalog:KnownMonikers.StatusInformation}" />
+                                    <TextBlock Foreground="{DynamicResource {x:Static platformUI:InfoBarColors.InfoBarBackgroundTextBrushKey}}"
+                                               Text="{Binding ActiveSettingsPath, StringFormat={x:Static p:Resources.OptionsSolutionSettingsNoticeFormat}}"
+                                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsActiveSolutionSpecificSettings}" Value="True">
+                                <Setter TargetName="solutionSettingsNotice" Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" MinWidth="180" MaxWidth="480" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Navigation pane: search box over the page tree, like Tools > Options. -->
+            <DockPanel Grid.Column="0" Margin="12,12,8,12">
+                <!--
+                    Search: inside Visual Studio the tool window puts the standard VS search control
+                    (the one Tools > Options and Solution Explorer use) into searchHostContainer.
+                    UseNativeStyles keeps CodeMaid's control styles out of it, so it keeps its own
+                    compact Visual Studio 2026 look. The plain text box is only a fallback for hosts
+                    without that service (e.g. tests). The search matches the options on each page,
+                    not only the page names.
+                -->
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <ContentControl x:Name="searchHostContainer" Focusable="False" IsTabStop="False" Visibility="Collapsed"
+                                    ui:VsTheme.UseNativeStyles="True" />
+                    <TextBox x:Name="fallbackSearchBox"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}"
+                             AutomationProperties.Name="{x:Static p:Resources.OptionsSearchPlaceholder}"
+                             ToolTip="{x:Static p:Resources.OptionsSearchPlaceholder}"
+                             KeyDown="OnSearchBoxKeyDown" />
+                </Grid>
+
+                <TextBlock DockPanel.Dock="Top" Margin="2,4,0,0" Style="{DynamicResource CodeMaidSecondaryTextStyle}"
+                           Text="{x:Static p:Resources.OptionsNoMatchingPages}"
+                           Visibility="{Binding HasNoSearchResults, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}" />
+
+                <TreeView x:Name="pageTree" ItemsSource="{Binding Pages}" BorderThickness="0" Background="Transparent"
+                          AutomationProperties.Name="{x:Static p:Resources.CodeMaidOptions}">
+                    <i:Interaction.Behaviors>
+                        <ui:TreeViewBindableSelectedItemBehavior SelectedItem="{Binding SelectedPage}" />
+                    </i:Interaction.Behaviors>
+                    <TreeView.ItemContainerStyle>
+                        <Style TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                            <Setter Property="Visibility" Value="{Binding IsVisible, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}" />
+                        </Style>
+                    </TreeView.ItemContainerStyle>
+                    <TreeView.ItemTemplate>
+                        <HierarchicalDataTemplate DataType="{x:Type local:OptionsPageViewModel}" ItemsSource="{Binding Children}">
+                            <TextBlock Text="{Binding Header}" Margin="2,2" />
+                        </HierarchicalDataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>
+            </DockPanel>
+
+            <!-- Resizable split between navigation and page, with the divider as the visible line. -->
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                          ResizeBehavior="PreviousAndNext" Focusable="False" Background="Transparent" />
+            <Border Grid.Column="1" Width="1" HorizontalAlignment="Center" IsHitTestVisible="False"
+                    Background="{DynamicResource {x:Static platformUI:ThemedDialogColors.SectionDividerBrushKey}}" />
+
+            <!-- Selected page: breadcrumb, title and the page content. -->
+            <DockPanel Grid.Column="2">
+                <!-- Breadcrumb (secondary text) over the page title (133%), as in VS 2026 Tools > Options. -->
+                <StackPanel DockPanel.Dock="Top" Margin="16,12,16,0">
+                    <TextBlock Text="{Binding SelectedPagePath}" Style="{DynamicResource CodeMaidSecondaryTextStyle}" />
+                    <TextBlock Text="{Binding SelectedPage.Header}" Margin="0,2,0,0" Style="{DynamicResource CodeMaidOptionsPageTitleStyle}" />
+                </StackPanel>
+
+                <ScrollViewer Margin="0,12,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                              Focusable="False">
+                    <!-- Left aligned with a readable maximum width, so options do not stretch across a wide tab. -->
+                    <Grid Margin="16,0,16,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="760" />
+                        </Grid.ColumnDefinitions>
+                    <ContentPresenter x:Name="pagePresenter" Content="{Binding SelectedPage}">
+                        <ContentPresenter.Resources>
+                            <ResourceDictionary>
+                                <ResourceDictionary.MergedDictionaries>
+                                    <ResourceDictionary Source="Cleaning/CleaningFileTypesDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Cleaning/CleaningGeneralDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Cleaning/CleaningInsertDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Cleaning/CleaningParentDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Cleaning/CleaningRemoveDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Cleaning/CleaningUpdateDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Cleaning/CleaningVisualStudioDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Collapsing/CollapsingDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Digging/DiggingDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Finding/FindingDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Formatting/FormattingDataTemplate.xaml" />
+                                    <ResourceDictionary Source="General/GeneralDataTemplate.xaml" />
+                                    <ResourceDictionary Source="General/FeaturesDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Progressing/ProgressingDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Reorganizing/ReorganizingGeneralDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Reorganizing/ReorganizingParentDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Reorganizing/ReorganizingRegionsDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Reorganizing/ReorganizingTypesDataTemplate.xaml" />
+                                    <ResourceDictionary Source="Switching/SwitchingDataTemplate.xaml" />
+                                    <ResourceDictionary Source="ThirdParty/ThirdPartyDataTemplate.xaml" />
+                                </ResourceDictionary.MergedDictionaries>
+
+                                <!--
+                                    Option page spacing, layered on the VS themed control styles. The
+                                    pages position controls on a 5px horizontal grid (35px indents), so
+                                    only the vertical rhythm is tightened here: 6px between stacked
+                                    options, like the rows of VS Tools > Options.
+                                -->
+                                <Style TargetType="{x:Type CheckBox}" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                    <Setter Property="Margin" Value="{DynamicResource CodeMaidOptionsChoiceMargin}" />
+                                    <Style.Resources>
+                                        <!-- Long option text wraps within the page width instead of being clipped. -->
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Setter Property="TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </Style.Resources>
+                                </Style>
+
+                                <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Setter Property="Margin" Value="5" />
+                                </Style>
+
+                                <Style TargetType="{x:Type GroupBox}" BasedOn="{StaticResource {x:Type GroupBox}}">
+                                    <Setter Property="Margin" Value="0,0,0,12" />
+                                    <Setter Property="Padding" Value="4,4,4,0" />
+                                </Style>
+
+                                <Style TargetType="{x:Type ListBox}" BasedOn="{StaticResource {x:Type ListBox}}">
+                                    <Setter Property="Margin" Value="5" />
+                                </Style>
+
+                                <Style TargetType="{x:Type RadioButton}" BasedOn="{StaticResource {x:Type RadioButton}}">
+                                    <Setter Property="Margin" Value="{DynamicResource CodeMaidOptionsChoiceMargin}" />
+                                    <Style.Resources>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Setter Property="TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </Style.Resources>
+                                </Style>
+
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Setter Property="Margin" Value="5,0" />
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                </Style>
+
+                                <!--
+                                    Hints under an input ("Place each ... on a separate line"): like the
+                                    setting descriptions in VS Tools > Options, environment font size in
+                                    the secondary text color, not italic.
+                                -->
+                                <Style x:Key="CodeMaidOptionsHintTextStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource CodeMaidSecondaryTextStyle}">
+                                    <Setter Property="Margin" Value="5,0,5,4" />
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                    <Setter Property="TextTrimming" Value="None" />
+                                </Style>
+
+                                <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+                                    <Setter Property="Margin" Value="5" />
+                                </Style>
+
+                                <Style x:Key="TextBoxMultiLine" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+                                    <Setter Property="AcceptsReturn" Value="True" />
+                                    <Setter Property="Height" Value="160" />
+                                    <Setter Property="Margin" Value="5" />
+                                    <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                                </Style>
+
+                                <!--
+                                    A text area with a clearly visible border on every side (the default
+                                    VS 2026 stroke is very faint), for content that is edited at length,
+                                    e.g. the file header.
+                                -->
+                                <Style x:Key="TextBoxMultiLineBordered" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBoxMultiLine}">
+                                    <Setter Property="BorderBrush" Value="{DynamicResource {x:Static shell:ShellColors.SurfaceStrokeDefaultBrushKey}}" />
+                                </Style>
+
+                                <!--
+                                    Feature on/off toggles: link-styled text, struck through and dimmed when
+                                    disabled. On hover and press they show the rounded subtle button
+                                    background of Visual Studio 2026 (like its toolbar and title bar
+                                    buttons), so it is clear each one is a clickable button.
+                                -->
+                                <Style TargetType="{x:Type ToggleButton}">
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Setter Property="Margin" Value="1,3,1,0" />
+                                    <Setter Property="Padding" Value="4,2" />
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="FocusVisualStyle" Value="{DynamicResource CodeMaidFluentFocusVisualStyle}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                                <Border x:Name="border" CornerRadius="4" Padding="{TemplateBinding Padding}"
+                                                        Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                                    <TextBlock x:Name="textBlock" Text="{TemplateBinding Content}" Margin="0" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="textBlock" Property="Foreground" Value="{DynamicResource {x:Static platformUI:ThemedDialogColors.HyperlinkBrushKey}}" />
+                                                        <Setter Property="ToolTip" Value="Enabled, click to disable" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsChecked" Value="False">
+                                                        <Setter TargetName="textBlock" Property="Foreground" Value="{DynamicResource {x:Static platformUI:ThemedDialogColors.ListItemDisabledTextBrushKey}}" />
+                                                        <Setter TargetName="textBlock" Property="TextDecorations" Value="Strikethrough" />
+                                                        <Setter Property="ToolTip" Value="Disabled, click to enable" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="{DynamicResource {x:Static shell:ShellColors.SubtleFillSecondaryBrushKey}}" />
+                                                    </Trigger>
+                                                    <MultiTrigger>
+                                                        <MultiTrigger.Conditions>
+                                                            <Condition Property="IsMouseOver" Value="True" />
+                                                            <Condition Property="IsChecked" Value="True" />
+                                                        </MultiTrigger.Conditions>
+                                                        <Setter TargetName="textBlock" Property="Foreground" Value="{DynamicResource {x:Static platformUI:ThemedDialogColors.HyperlinkHoverBrushKey}}" />
+                                                    </MultiTrigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="{DynamicResource {x:Static shell:ShellColors.SubtleFillTertiaryBrushKey}}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ResourceDictionary>
+                        </ContentPresenter.Resources>
+                    </ContentPresenter>
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

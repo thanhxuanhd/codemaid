@@ -107,7 +107,7 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
                 var end = EndPoint.CreateEditPoint();
                 end.StartOfLine();
 
-                var text = start.GetText(end);
+                string text = start.GetText(end);
 
                 return string.IsNullOrWhiteSpace(text);
             }

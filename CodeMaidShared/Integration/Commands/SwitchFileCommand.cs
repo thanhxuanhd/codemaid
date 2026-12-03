@@ -18,10 +18,10 @@ namespace SteveCadwallader.CodeMaid.Integration.Commands
         /// A cached setting set container for accessing sets of related file extensions.
         /// </summary>
         private readonly CachedSettingSet<IList<string>> _relatedFileExtensions =
-            new CachedSettingSet<IList<string>>(()
+            new(()
                 => Settings.Default.Switching_RelatedFileExtensionsExpression,
                    expression => expression
-                       .Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                       .Split(["||"], StringSplitOptions.RemoveEmptyEntries)
                        .Select(rfeGroup => rfeGroup
                            .Split(' ')
                            .Select(item => item.Trim().ToLower())
@@ -111,16 +111,16 @@ namespace SteveCadwallader.CodeMaid.Integration.Commands
 
             if (document != null)
             {
-                var path = document.FullName;
+                string path = document.FullName;
                 if (!string.IsNullOrEmpty(path))
                 {
                     foreach (var rfeGroup in _relatedFileExtensions.Value)
                     {
-                        foreach (var extension in rfeGroup)
+                        foreach (string extension in rfeGroup)
                         {
                             if (path.EndsWith(extension, StringComparison.CurrentCultureIgnoreCase))
                             {
-                                var fileName = path.Substring(0, path.Length - extension.Length);
+                                string fileName = path.Substring(0, path.Length - extension.Length);
                                 int matchingIndex = rfeGroup.IndexOf(extension);
 
                                 var alternates = from i in rfeGroup

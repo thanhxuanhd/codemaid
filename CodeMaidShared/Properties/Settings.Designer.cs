@@ -1561,18 +1561,6 @@ namespace SteveCadwallader.CodeMaid.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int General_IconSet {
-            get {
-                return ((int)(this["General_IconSet"]));
-            }
-            set {
-                this["General_IconSet"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool General_LoadModelsAsynchronously {
             get {
@@ -1604,18 +1592,6 @@ namespace SteveCadwallader.CodeMaid.Properties {
             }
             set {
                 this["General_SkipUndoTransactionsDuringAutoCleanupOnSave"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int General_Theme {
-            get {
-                return ((int)(this["General_Theme"]));
-            }
-            set {
-                this["General_Theme"] = value;
             }
         }
         

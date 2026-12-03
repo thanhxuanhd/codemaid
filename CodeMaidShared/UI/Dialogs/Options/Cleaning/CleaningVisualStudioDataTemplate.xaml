@@ -17,7 +17,7 @@
                 <TextBlock Text="{x:Static p:Resources.UsingStatementsToReInsertWhenRemovedExUsingSystem}" Margin="5,5,5,0" />
                 <TextBox Style="{DynamicResource TextBoxMultiLine}"
                          Text="{Binding UsingStatementsToReinsertWhenRemovedExpression, Converter={x:Static cnv:StringReplaceConverter.DoublePipeToNewLine}, UpdateSourceTrigger=PropertyChanged}" />
-                <TextBlock FontStyle="Italic" Text="{x:Static p:Resources.PlaceEachUsingStatementOnASeparateLine}" />
+                <TextBlock Style="{DynamicResource CodeMaidOptionsHintTextStyle}" Text="{x:Static p:Resources.PlaceEachUsingStatementOnASeparateLine}" />
             </StackPanel>
         </StackPanel>
     </DataTemplate>

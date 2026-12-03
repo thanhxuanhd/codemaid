@@ -1,10 +1,26 @@
 # Changelog
 
-## vNext (12.1)
+## vNext (13.0)
 
-These changes have not been released to the Visual Studio marketplace, but (if checked) are available in preview within the [CI build](http://vsixgallery.com/extension/4c82e17d-927e-42d2-8460-b473ac7df316/).
+These changes have not been released to the Visual Studio marketplace, but (if checked) are available in preview within the [CI build](http://vsixgallery.com/extension/9079e73d-3fbb-4e07-8dab-f44fa5d8e8b5/).
+
+- [ ] Breaking changes
+  - [x] Dropped support for Visual Studio 2019 and Visual Studio 2022. The last version that supports them is 12.0.
+  - [x] Requires Visual Studio 2026 (18.0 or later), amd64 and arm64. The extension is renamed CodeMaid VS2026 (same extension ID, so existing installs update).
+  - [x] Requires .NET Framework 4.8 at runtime (previously 4.7.2).
+  - [x] Replaced the deprecated Blend SDK (`System.Windows.Interactivity`) with `Microsoft.Xaml.Behaviors.Wpf`.
+  - [x] Removed the Theme (Auto/Dark/Light) and Icons (VS2010/VS2012) options. CodeMaid now always follows the active Visual Studio color theme and uses the Visual Studio image catalog.
+  - [x] Contributors: building now requires the .NET 11 SDK and Visual Studio 2026 (MSBuild 18).
 
 - [ ] Features
+  - [x] Native Visual Studio 2026 look and feel:
+    - CodeMaid's check boxes, radio buttons, text boxes, drop-downs, buttons, lists, tabs, trees and tooltips use the Visual Studio 2026 control look (rounded 24px controls, accent check marks, focus underline, accent default button) and its theme colors.
+    - Spade, Build Progress and all dialogs use Visual Studio theme colors, so they match every VS color theme and update live when the theme changes.
+    - Spade icons come from the Visual Studio image catalog: crisp at any DPI and recolored for light, dark and high contrast themes.
+    - Spade uses Visual Studio tree view selection, hover, focus and drag-and-drop colors, the VS expand/collapse chevrons, VS tooltips, and a VS progress bar while loading.
+    - Options, cleanup progress and prompts use the Visual Studio themed dialog controls, environment font and dialog footer, and open centered on Visual Studio.
+    - CodeMaid Options opens as a document tab instead of a modal dialog, laid out like the Visual Studio 2026 Options: a page tree filtered with the standard Visual Studio search control (Ctrl+E), a breadcrumb and title for the selected page, and Save / Discard changes in a bar along the bottom. The tab stays open after saving, follows solution open/close, and asks to save pending changes when it is closed.
+  - [x] Modernized the build: SDK-style projects, `.slnx` solution, central package management, latest NuGet packages (VS SDK 18.12, VSSDK Build Tools 18.12, MSTest 4, NUnit 5) and C# 15 (`LangVersion` 15, with PolySharp polyfills for .NET Framework)
 
 - [ ] Fixes
   - [x] [#854](https://github.com/codecadwallader/codemaid/pull/854) - Translate new resource to Chinese, simplify build outputs and fix for prompt to clean external files when another dialog is already open - thanks [heku](https://github.com/heku)!

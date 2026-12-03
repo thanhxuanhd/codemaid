@@ -15,7 +15,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         /// <summary>
         /// The default <see cref="CodeItemParentHighestComplexityConverter" />.
         /// </summary>
-        public static CodeItemParentHighestComplexityConverter Default = new CodeItemParentHighestComplexityConverter();
+        public static CodeItemParentHighestComplexityConverter Default = new();
 
         /// <summary>
         /// Converts a value.
@@ -34,7 +34,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
 
             if (!childrenWithComplexity.Any()) return null;
 
-            var maxComplexity = childrenWithComplexity.Max(x => x.Complexity);
+            int maxComplexity = childrenWithComplexity.Max(x => x.Complexity);
 
             return childrenWithComplexity.FirstOrDefault(x => x.Complexity == maxComplexity);
         }

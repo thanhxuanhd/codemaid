@@ -15,7 +15,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         /// <summary>
         /// The default <see cref="CodeItemParentMemberCountConverter" />.
         /// </summary>
-        public static CodeItemParentMemberCountConverter Default = new CodeItemParentMemberCountConverter();
+        public static CodeItemParentMemberCountConverter Default = new();
 
         /// <summary>
         /// Converts source values to a value for the binding target. The data binding engine calls
@@ -48,7 +48,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
             var parent = values[0] as ICodeItemParent;
             if (parent == null || !(values[1] is KindCodeItem)) return null;
 
-            var count = parent.GetChildrenRecursive().Count(x => x.Kind == (KindCodeItem)values[1]);
+            int count = parent.GetChildrenRecursive().Count(x => x.Kind == (KindCodeItem)values[1]);
 
             return count != 0 ? (object)count : null;
         }

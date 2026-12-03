@@ -68,9 +68,9 @@ namespace SteveCadwallader.CodeMaid.Helpers
             {
                 var match = Regex.Match(serializedString, pattern);
 
-                var defaultName = match.Groups["defaultName"].Value;
-                var order = Convert.ToInt32(match.Groups["order"].Value);
-                var effectiveName = match.Groups["effectiveName"].Value;
+                string defaultName = match.Groups["defaultName"].Value;
+                int order = Convert.ToInt32(match.Groups["order"].Value);
+                string effectiveName = match.Groups["effectiveName"].Value;
 
                 return new MemberTypeSetting(defaultName, effectiveName, order);
             }

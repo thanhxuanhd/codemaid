@@ -144,7 +144,7 @@ namespace SteveCadwallader.CodeMaid.Model
         /// <returns>
         /// The set of code items within the document if already available, otherwise null.
         /// </returns>
-        internal SetCodeItems RetrieveAllCodeItemsAsync(Document document, bool loadLazyInitializedValues = false)
+        internal SetCodeItems RetrieveAllCodeItemsInBackground(Document document, bool loadLazyInitializedValues = false)
         {
             if (document == null)
             {
@@ -158,7 +158,7 @@ namespace SteveCadwallader.CodeMaid.Model
             }
 
             OutputWindowHelper.DiagnosticWriteLine(
-                $"CodeModelManager.RetrieveAllCodeItemsAsync for '{document.FullName}'");
+                $"CodeModelManager.RetrieveAllCodeItemsInBackground for '{document.FullName}'");
 
             var codeModel = _codeModelCache.GetCodeModel(document);
             if (codeModel.IsBuilding)
@@ -169,8 +169,9 @@ namespace SteveCadwallader.CodeMaid.Model
 
             if (codeModel.IsStale)
             {
-                // Asynchronously build the code items then raise an event.
-                Task.Run(() =>
+                // Asynchronously build the code items then raise an event. Not awaited on purpose:
+                // callers are told through the CodeModelBuilt event instead.
+                _ = Task.Run(() =>
                 {
                     BuildCodeItems(codeModel);
 

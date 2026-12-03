@@ -927,4 +927,28 @@
   <data name="OnlyForMethods" xml:space="preserve">
     <value>仅应用于方法</value>
   </data>
+  <data name="OptionsSearchPlaceholder" xml:space="preserve">
+    <value>搜索 CodeMaid 选项</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>放弃更改</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>未保存的更改</value>
+  </data>
+  <data name="OptionsSwitchToFormat" xml:space="preserve">
+    <value>切换到{0}</value>
+  </data>
+  <data name="OptionsWillBeSavedToFormat" xml:space="preserve">
+    <value>选项将保存到“{0}”。</value>
+  </data>
+  <data name="OptionsSolutionSettingsNoticeFormat" xml:space="preserve">
+    <value>这些设置仅适用于当前解决方案，并保存到 {0}。</value>
+  </data>
+  <data name="OptionsNoMatchingPages" xml:space="preserve">
+    <value>没有匹配的选项</value>
+  </data>
+  <data name="FontSample" xml:space="preserve">
+    <value>示例：AaBbCcXxYyZz 0123456789</value>
+  </data>
 </root>

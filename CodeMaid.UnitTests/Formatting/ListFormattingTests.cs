@@ -21,13 +21,13 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void ListFormattingTests_DashedList()
         {
-            var input =
+            string input =
                 @"Some text before." + Environment.NewLine +
                 @"- The first item with enough words to require wrapping." + Environment.NewLine +
                 @"- The second item with enough words to require wrapping." + Environment.NewLine +
                 @"Some trailing text.";
 
-            var expected =
+            string expected =
                 @"Some text before." + Environment.NewLine +
                 @"- The first item with enough" + Environment.NewLine +
                 @"  words to require wrapping." + Environment.NewLine +
@@ -42,13 +42,13 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void ListFormattingTests_NumberedList()
         {
-            var input =
+            string input =
                 @"Some text before." + Environment.NewLine +
                 @"1) The first item with enough words to require wrapping." + Environment.NewLine +
                 @"2) The second item with enough words to require wrapping." + Environment.NewLine +
                 @"Some trailing text.";
 
-            var expected =
+            string expected =
                 @"Some text before." + Environment.NewLine +
                 @"1) The first item with enough" + Environment.NewLine +
                 @"   words to require wrapping." + Environment.NewLine +
@@ -63,13 +63,13 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void ListFormattingTests_WordList()
         {
-            var input =
+            string input =
                 @"Some text before." + Environment.NewLine +
                 @"item) The first item with enough words to require wrapping." + Environment.NewLine +
                 @"meti) The second item with enough words to require wrapping." + Environment.NewLine +
                 @"Some trailing text.";
 
-            var expected =
+            string expected =
                 @"Some text before." + Environment.NewLine +
                 @"item) The first item with enough" + Environment.NewLine +
                 @"      words to require wrapping." + Environment.NewLine +
@@ -84,7 +84,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void ListFormattingTests_XmlListWithHeader()
         {
-            var input =
+            string input =
                 "Some text before." + Environment.NewLine +
                 "<list type=\"bullet\">" + Environment.NewLine +
                 "   <listheader>" + Environment.NewLine +
@@ -98,7 +98,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
                 "</list>" + Environment.NewLine +
                 "Some trailing text.";
 
-            var expected =
+            string expected =
                 "Some text before." + Environment.NewLine +
                 "<list type=\"bullet\">" + Environment.NewLine +
                 "<listheader>" + Environment.NewLine +
@@ -119,7 +119,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void ListFormattingTests_XmlListWithHeaderAndIndent()
         {
-            var input =
+            string input =
                 "Some text before." + Environment.NewLine +
                 "<list type=\"bullet\">" + Environment.NewLine +
                 "<listheader>" + Environment.NewLine +
@@ -133,7 +133,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
                 "</list>" + Environment.NewLine +
                 "Some trailing text.";
 
-            var expected =
+            string expected =
                 "Some text before." + Environment.NewLine +
                 "<list type=\"bullet\">" + Environment.NewLine +
                 "  <listheader>" + Environment.NewLine +

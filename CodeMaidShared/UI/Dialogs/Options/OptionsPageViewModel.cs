@@ -47,7 +47,7 @@ namespace SteveCadwallader.CodeMaid.UI.Dialogs.Options
         /// </summary>
         public IEnumerable<OptionsPageViewModel> Children
         {
-            get { return _children ?? (_children = new OptionsPageViewModel[0]); }
+            get { return _children ?? (_children = []); }
             set
             {
                 if (_children != value)
@@ -57,6 +57,43 @@ namespace SteveCadwallader.CodeMaid.UI.Dialogs.Options
                 }
             }
         }
+
+        /// <summary>
+        /// Gets or sets a flag indicating if this page is shown in the navigation tree, based on
+        /// the current search text.
+        /// </summary>
+        public bool IsVisible
+        {
+            get { return _isVisible; }
+            set
+            {
+                if (_isVisible != value)
+                {
+                    _isVisible = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        private bool _isVisible = true;
+
+        /// <summary>
+        /// Gets or sets a flag indicating if this page is expanded in the navigation tree.
+        /// </summary>
+        public bool IsExpanded
+        {
+            get { return _isExpanded; }
+            set
+            {
+                if (_isExpanded != value)
+                {
+                    _isExpanded = value;
+                    RaisePropertyChanged();
+                }
+            }
+        }
+
+        private bool _isExpanded;
 
         /// <summary>
         /// Gets or sets the list of settings to options mappings.

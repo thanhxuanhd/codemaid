@@ -76,9 +76,9 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
         {
             base.LoadLazyInitializedValues();
 
-            var c = Complexity;
-            var ieii = IsExplicitInterfaceImplementation;
-            var ii = IsIndexer;
+            int c = Complexity;
+            bool ieii = IsExplicitInterfaceImplementation;
+            bool ii = IsIndexer;
             var p = Parameters;
         }
 

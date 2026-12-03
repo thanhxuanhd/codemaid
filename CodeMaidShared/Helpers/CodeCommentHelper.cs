@@ -81,7 +81,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
                 prefix = string.Format(@"(?<prefix>[\t ]*{0})(?<initialspacer>( |\t|\r|\n|$))?", prefix);
             }
 
-            var pattern = string.Format(@"^{0}(?<indent>[\t ]*)(?<line>(?<listprefix>[-=\*\+]+[ \t]*|\w+[\):][ \t]+|\d+\.[ \t]+)?((?<words>[^\t\r\n ]+)*[\t ]*)*)\r*\n?$", prefix);
+            string pattern = string.Format(@"^{0}(?<indent>[\t ]*)(?<line>(?<listprefix>[-=\*\+]+[ \t]*|\w+[\):][ \t]+|\d+\.[ \t]+)?((?<words>[^\t\r\n ]+)*[\t ]*)*)\r*\n?$", prefix);
             return new Regex(pattern, RegexOptions.ExplicitCapture | RegexOptions.Multiline);
         }
 
@@ -93,7 +93,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         public static IEnumerable<string> GetTaskListTokens(CodeMaidPackage package)
         {
             var settings = package.IDE.Properties["Environment", "TaskList"];
-            var tokens = settings.Item("CommentTokens").Value as string[];
+            string[] tokens = settings.Item("CommentTokens").Value as string[];
             if (tokens == null || tokens.Length < 1)
                 return Enumerable.Empty<string>();
 
@@ -109,7 +109,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
         internal static Match LineMatchesRegex(EditPoint point, Regex regex)
         {
-            var line = point.GetLine();
+            string line = point.GetLine();
             var match = regex.Match(line);
             return match;
         }

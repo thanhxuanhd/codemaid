@@ -41,12 +41,11 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         private readonly UsingStatementCleanupLogic _usingStatementCleanupLogic;
 
         private readonly CachedSettingSet<string> _otherCleaningCommands =
-            new CachedSettingSet<string>(() => Settings.Default.ThirdParty_OtherCleaningCommandsExpression,
+            new(() => Settings.Default.ThirdParty_OtherCleaningCommandsExpression,
                                          expression =>
-                                         expression.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                                         [.. expression.Split(["||"], StringSplitOptions.RemoveEmptyEntries)
                                                    .Select(x => x.Trim())
-                                                   .Where(y => !string.IsNullOrEmpty(y))
-                                                   .ToList());
+                                                   .Where(y => !string.IsNullOrEmpty(y))]);
 
         #endregion Fields
 
@@ -595,7 +594,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         {
             if (!_otherCleaningCommands.Value.Any()) return;
 
-            foreach (var commandName in _otherCleaningCommands.Value)
+            foreach (string commandName in _otherCleaningCommands.Value)
             {
                 _commandHelper.ExecuteCommand(textDocument, commandName);
             }

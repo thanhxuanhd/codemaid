@@ -58,7 +58,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
         /// <summary>
         /// A list of possible access modifiers.
         /// </summary>
-        private static IEnumerable<string> AccessModifiers => new[] { "Public", "Internal", "Protected Internal", "Protected", "Private" };
+        private static IEnumerable<string> AccessModifiers => ["Public", "Internal", "Protected Internal", "Protected", "Private"];
 
         #endregion Properties
 
@@ -98,7 +98,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
                 codeItem.RefreshCachedPositionAndName();
             }
 
-            codeItems = codeItems.OrderBy(x => x.StartOffset).ToList();
+            codeItems = [.. codeItems.OrderBy(x => x.StartOffset)];
 
             var regions = ComposeRegionsList(codeItems);
             var codeItemEnumerator = codeItems.GetEnumerator();
@@ -171,7 +171,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             var cursor = startPoint.CreateEditPoint();
 
             // If the cursor is not preceeded only by whitespace, insert a new line.
-            var firstNonWhitespaceIndex = cursor.GetLine().TakeWhile(char.IsWhiteSpace).Count();
+            int firstNonWhitespaceIndex = cursor.GetLine().TakeWhile(char.IsWhiteSpace).Count();
             if (cursor.DisplayColumn > firstNonWhitespaceIndex + 1)
             {
                 cursor.Insert(Environment.NewLine);
@@ -203,7 +203,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             var cursor = endPoint.CreateEditPoint();
 
             // If the cursor is not preceeded only by whitespace, insert a new line.
-            var firstNonWhitespaceIndex = cursor.GetLine().TakeWhile(char.IsWhiteSpace).Count();
+            int firstNonWhitespaceIndex = cursor.GetLine().TakeWhile(char.IsWhiteSpace).Count();
             if (cursor.DisplayColumn > firstNonWhitespaceIndex + 1)
             {
                 cursor.Insert(Environment.NewLine);
@@ -218,7 +218,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             }
 
             // If the cursor is not followed only by whitespace, insert a new line.
-            var lastNonWhitespaceIndex = cursor.GetLine().TrimEnd().Length;
+            int lastNonWhitespaceIndex = cursor.GetLine().TrimEnd().Length;
             if (cursor.DisplayColumn < lastNonWhitespaceIndex + 1)
             {
                 cursor.Insert(Environment.NewLine);
@@ -330,14 +330,14 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             var setting = MemberTypeSettingHelper.LookupByKind(codeItem.Kind);
             if (setting == null) return null;
 
-            var regionName = string.Empty;
+            string regionName = string.Empty;
 
             if (Settings.Default.Reorganizing_RegionsIncludeAccessLevel)
             {
                 var element = codeItem as BaseCodeItemElement;
                 if (element != null && (!Settings.Default.Reorganizing_RegionsIncludeAccessLevelForMethodsOnly || element is CodeItemMethod))
                 {
-                    var accessModifier = CodeElementHelper.GetAccessModifierKeyword(element.Access);
+                    string accessModifier = CodeElementHelper.GetAccessModifierKeyword(element.Access);
                     if (accessModifier != null)
                     {
                         regionName = Thread.CurrentThread.CurrentCulture.TextInfo.ToTitleCase(accessModifier) + " ";

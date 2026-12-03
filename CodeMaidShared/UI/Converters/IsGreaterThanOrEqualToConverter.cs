@@ -16,7 +16,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         /// <summary>
         /// A default instance of the <see cref="IsGreaterThanOrEqualToConverter" />.
         /// </summary>
-        public static IsGreaterThanOrEqualToConverter Default = new IsGreaterThanOrEqualToConverter();
+        public static IsGreaterThanOrEqualToConverter Default = new();
 
         #endregion Fields
 
@@ -34,8 +34,8 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         {
             if (value != null && parameter != null)
             {
-                var first = System.Convert.ToDouble(value);
-                var second = System.Convert.ToDouble(parameter);
+                double first = System.Convert.ToDouble(value);
+                double second = System.Convert.ToDouble(parameter);
 
                 return first >= second;
             }
@@ -88,8 +88,8 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         {
             if (values != null && values.Length >= 2 && values.All(x => x != DependencyProperty.UnsetValue))
             {
-                var first = System.Convert.ToDouble(values[0]);
-                var second = System.Convert.ToDouble(values[1]);
+                double first = System.Convert.ToDouble(values[0]);
+                double second = System.Convert.ToDouble(values[1]);
 
                 return first >= second;
             }

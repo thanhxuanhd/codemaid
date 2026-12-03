@@ -58,7 +58,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             get
             {
-                var expression = _lookupFunction();
+                string expression = _lookupFunction();
                 if (expression != _cachedExpression)
                 {
                     _cachedResult = string.IsNullOrEmpty(expression) ? Enumerable.Empty<T>() : _parseFunction(expression);

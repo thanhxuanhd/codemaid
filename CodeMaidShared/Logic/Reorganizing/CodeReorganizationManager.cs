@@ -146,7 +146,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             codeItemElements.ForEach(x => x.RefreshCachedPositionAndName());
 
             // Sort the items, pulling out the first item in a set if there are items sharing a definition (ex: fields).
-            codeItemElements = codeItemElements.GroupBy(x => x.StartOffset).Select(y => y.First()).OrderBy(z => z.StartOffset).ToList();
+            codeItemElements = [.. codeItemElements.GroupBy(x => x.StartOffset).Select(y => y.First()).OrderBy(z => z.StartOffset)];
 
             return codeItemElements;
         }
@@ -166,7 +166,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             var removeEndPoint = itemToRemove.EndPoint;
 
             // Determine the cursor's offset if within the item being removed.
-            var cursorAbsoluteOffset = removeStartPoint.Parent.Selection.ActivePoint.AbsoluteCharOffset;
+            int cursorAbsoluteOffset = removeStartPoint.Parent.Selection.ActivePoint.AbsoluteCharOffset;
             if (cursorAbsoluteOffset >= removeStartPoint.AbsoluteCharOffset && cursorAbsoluteOffset <= removeEndPoint.AbsoluteCharOffset)
             {
                 cursorOffset = cursorAbsoluteOffset - removeStartPoint.AbsoluteCharOffset;
@@ -177,7 +177,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             }
 
             // Capture the text.
-            var text = removeStartPoint.GetText(removeEndPoint);
+            string text = removeStartPoint.GetText(removeEndPoint);
 
             // Remove the text and cleanup whitespace.
             removeStartPoint.Delete(removeEndPoint);
@@ -215,11 +215,11 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             if (parentAttributes != null)
             {
                 // Some attributes indicate that order is critical and should not be reordered.
-                var attributesToIgnore = new[]
-                {
+                string[] attributesToIgnore =
+                [
                     "System.Runtime.InteropServices.ComImportAttribute",
                     "System.Runtime.InteropServices.StructLayoutAttribute"
-                };
+                ];
 
                 if (parentAttributes.OfType<CodeAttribute>().Any(x => attributesToIgnore.Contains(x.FullName)))
                 {
@@ -240,7 +240,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             if (itemToMove == baseItem) return;
 
             bool separateWithNewLine = ShouldBeSeparatedByNewLine(itemToMove, baseItem);
-            var text = GetTextAndRemoveItem(itemToMove, out int cursorOffset);
+            string text = GetTextAndRemoveItem(itemToMove, out int cursorOffset);
 
             baseItem.RefreshCachedPositionAndName();
             var baseStartPoint = baseItem.StartPoint;
@@ -275,7 +275,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             if (itemToMove == baseItem) return;
 
             bool separateWithNewLine = ShouldBeSeparatedByNewLine(baseItem, itemToMove);
-            var text = GetTextAndRemoveItem(itemToMove, out int cursorOffset);
+            string text = GetTextAndRemoveItem(itemToMove, out int cursorOffset);
 
             baseItem.RefreshCachedPositionAndName();
             var baseEndPoint = baseItem.EndPoint;
@@ -314,7 +314,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
             if (itemToMove == baseItem) return;
 
             bool padWithNewLine = _insertBlankLinePaddingLogic.ShouldBeFollowedByBlankLine(itemToMove);
-            var text = GetTextAndRemoveItem(itemToMove, out int cursorOffset);
+            string text = GetTextAndRemoveItem(itemToMove, out int cursorOffset);
 
             baseItem.RefreshCachedPositionAndName();
             var baseInsertPoint = baseItem.InsertPoint;

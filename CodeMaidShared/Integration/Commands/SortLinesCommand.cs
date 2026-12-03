@@ -99,19 +99,19 @@ namespace SteveCadwallader.CodeMaid.Integration.Commands
             }
 
             // Capture the selected text.
-            var selectedText = start.GetText(end);
+            string selectedText = start.GetText(end);
 
             // Create the sorted text lines.
-            var splitText = selectedText.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+            string[] splitText = selectedText.Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries);
             var orderedText = splitText.OrderBy(x => x);
 
             var sb = new StringBuilder();
-            foreach (var line in orderedText)
+            foreach (string line in orderedText)
             {
                 sb.AppendLine(line);
             }
 
-            var sortedText = sb.ToString();
+            string sortedText = sb.ToString();
 
             // If the selected and sorted text do not match, delete and insert the replacement.
             if (!selectedText.Equals(sortedText, StringComparison.CurrentCulture))

@@ -10,7 +10,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
 {
     internal class CommentLineXml : CommentLine
     {
-        private static Regex InterpunctionRegex = new Regex(@"^[^\w]", RegexOptions.Compiled);
+        private static Regex InterpunctionRegex = new(@"^[^\w]", RegexOptions.Compiled);
 
         private readonly FormatterOptions _formatterOptions;
         private readonly StringBuilder _innerText;
@@ -71,7 +71,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
         private static string CreateXmlOpenTag(XElement element, IXmlTagOptions options)
         {
             var builder = new StringBuilder();
-            var name = element.Name.LocalName;
+            string name = element.Name.LocalName;
 
             builder.Append("<");
 
@@ -98,7 +98,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
 
             builder.Append(">");
 
-            var result = builder.ToString();
+            string result = builder.ToString();
 
             return options.KeepTogether ? CodeCommentHelper.SpaceToFake(result) : result;
         }
@@ -189,7 +189,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
                     else
                     {
                         // Always trim trailing
-                        var value = node.ToString().TrimEnd(CodeCommentHelper.Spacer);
+                        string value = node.ToString().TrimEnd(CodeCommentHelper.Spacer);
 
                         // If the parent is an element, trim the starting spaces.
                         if (node.PreviousNode == null && node.Parent.NodeType == XmlNodeType.Element && !TagOptions.SpaceContent)

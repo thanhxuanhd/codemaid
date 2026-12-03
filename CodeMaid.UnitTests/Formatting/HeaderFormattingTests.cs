@@ -24,12 +24,12 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void HeaderFormattingTests_Copyright_Indenting()
         {
-            var input =
+            string input =
                 @"<copyright file=""NameOfFile.cs"" company=""CompanyName"">" + Environment.NewLine +
                 @"Company copyright tag." + Environment.NewLine +
                 @"</copyright>";
 
-            var expected =
+            string expected =
                 @"<copyright file=""NameOfFile.cs"" company=""CompanyName"">" + Environment.NewLine +
                 @"    Company copyright tag." + Environment.NewLine +
                 @"</copyright>";
@@ -41,7 +41,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void HeaderFormattingTests_PreservesHyphenLinesWithoutXML()
         {
-            var input =
+            string input =
                 @"--------------------------------------------------------------------------------------------------------------------" + Environment.NewLine +
                 Environment.NewLine +
                 @"Copyright (c) 2012 - 2013 . All rights reserved." + Environment.NewLine +
@@ -55,7 +55,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Formatting
         [TestCategory("Formatting UnitTests")]
         public void HeaderFormattingTests_Copyright_PreservesHyphenLinesWithXML()
         {
-            var input =
+            string input =
                 @"-----------------------------------------------------------------------" + Environment.NewLine +
                 @"<copyright file=""NameOfFile.cs"" company=""CompanyName"">" + Environment.NewLine +
                 @"    Company copyright tag." + Environment.NewLine +

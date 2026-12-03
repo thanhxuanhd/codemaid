@@ -26,7 +26,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
             {
                 Indent = match.Groups["indent"].Success ? match.Groups["indent"].Value.Length : 0;
                 ListPrefix = match.Groups["listprefix"].Success ? match.Groups["listprefix"].Value : null;
-                Words = match.Groups["words"].Success ? match.Groups["words"].Captures.OfType<Capture>().Select(c => c.Value).ToList() : null;
+                Words = match.Groups["words"].Success ? [.. match.Groups["words"].Captures.OfType<Capture>().Select(c => c.Value)] : null;
 
                 IsLiteral = false;
                 IsEmpty = string.IsNullOrWhiteSpace(match.Value) || Words == null || Words.Count < 1;
@@ -36,7 +36,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
             // In the case of a list prefix but no content (e.g. hyphen line) convert to regular content.
             if (IsEmpty && IsList)
             {
-                Words = new List<string>(new[] { ListPrefix });
+                Words = new List<string>([ListPrefix]);
                 ListPrefix = null;
                 IsEmpty = false;
                 IsList = false;

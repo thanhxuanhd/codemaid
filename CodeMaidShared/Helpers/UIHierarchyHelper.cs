@@ -57,7 +57,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             var solutionExplorer = GetSolutionExplorer(package);
 
-            return ((object[])solutionExplorer.SelectedItems).Cast<UIHierarchyItem>().ToList();
+            return [.. ((object[])solutionExplorer.SelectedItems).Cast<UIHierarchyItem>()];
         }
 
         /// <summary>

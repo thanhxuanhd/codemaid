@@ -4,6 +4,9 @@
              xmlns:cnv="clr-namespace:SteveCadwallader.CodeMaid.UI.Converters"
              xmlns:vsfx="clr-namespace:Microsoft.VisualStudio.Shell;assembly=Microsoft.VisualStudio.Shell.15.0"
              xmlns:p="clr-namespace:SteveCadwallader.CodeMaid.Properties"
+             xmlns:ui="clr-namespace:SteveCadwallader.CodeMaid.UI"
+             xmlns:vsui="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0"
+             ui:VsTheme.UseVsTheme="True"
              Background="{DynamicResource {x:Static vsfx:VsBrushes.ToolWindowBackgroundKey}}"
         Foreground="{DynamicResource {x:Static vsfx:VsBrushes.ToolWindowTextKey}}">
     <Grid VerticalAlignment="Bottom">
@@ -24,7 +27,7 @@
                 <Style TargetType="{x:Type ProgressBar}">
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding HasBuildFailed}" Value="True">
-                            <Setter Property="Foreground" Value="Red" />
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowValidationErrorTextBrushKey}}" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>

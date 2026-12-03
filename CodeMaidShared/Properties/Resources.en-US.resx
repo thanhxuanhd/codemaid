@@ -932,4 +932,28 @@ Do you want to reorganize anyways (DANGEROUS)?</value>
   <data name="OnlyForMethods" xml:space="preserve">
     <value>Only for methods</value>
   </data>
+  <data name="OptionsSearchPlaceholder" xml:space="preserve">
+    <value>Search CodeMaid options</value>
+  </data>
+  <data name="DiscardChanges" xml:space="preserve">
+    <value>Discard changes</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="OptionsSwitchToFormat" xml:space="preserve">
+    <value>Switch to {0}</value>
+  </data>
+  <data name="OptionsWillBeSavedToFormat" xml:space="preserve">
+    <value>Options will be saved to &apos;{0}&apos;.</value>
+  </data>
+  <data name="OptionsSolutionSettingsNoticeFormat" xml:space="preserve">
+    <value>These settings apply only to the current solution and are saved to {0}.</value>
+  </data>
+  <data name="OptionsNoMatchingPages" xml:space="preserve">
+    <value>No matching options</value>
+  </data>
+  <data name="FontSample" xml:space="preserve">
+    <value>Sample: AaBbCcXxYyZz 0123456789</value>
+  </data>
 </root>

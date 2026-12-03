@@ -14,7 +14,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         /// <summary>
         /// A default instance of the <see cref="DocCommentToStringConverter" />.
         /// </summary>
-        public static DocCommentToStringConverter Default = new DocCommentToStringConverter();
+        public static DocCommentToStringConverter Default = new();
 
         /// <summary>
         /// Converts a value.
@@ -26,7 +26,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         /// <returns>A converted value. If the method returns null, the valid null value is used.</returns>
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            var str = value as string;
+            string str = value as string;
             if (string.IsNullOrEmpty(str)) return string.Empty;
 
             try
@@ -44,7 +44,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
                 if (summaryTag == null) return string.Empty;
 
                 // Get the Inner XML for the summary tag.
-                var result = GetInnerXML(summaryTag);
+                string result = GetInnerXML(summaryTag);
 
                 // Replace para tags with two new lines.
                 result = Regex.Replace(result, @"</?para ?/?> ?", Environment.NewLine + Environment.NewLine);

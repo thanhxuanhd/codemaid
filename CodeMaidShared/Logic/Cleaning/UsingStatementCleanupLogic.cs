@@ -17,12 +17,11 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         private readonly CommandHelper _commandHelper;
 
         private readonly CachedSettingSet<string> _usingStatementsToReinsertWhenRemoved =
-            new CachedSettingSet<string>(() => Settings.Default.Cleaning_UsingStatementsToReinsertWhenRemovedExpression,
+            new(() => Settings.Default.Cleaning_UsingStatementsToReinsertWhenRemovedExpression,
                                          expression =>
-                                         expression.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                                         [.. expression.Split(["||"], StringSplitOptions.RemoveEmptyEntries)
                                                    .Select(x => x.Trim())
-                                                   .Where(y => !string.IsNullOrEmpty(y))
-                                                   .ToList());
+                                                   .Where(y => !string.IsNullOrEmpty(y))]);
 
         #endregion Fields
 
@@ -80,9 +79,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
             _commandHelper.ExecuteCommand(textDocument, "EditorContextMenus.CodeWindow.RemoveAndSort");
 
             // Ignore any using statements that are still referenced
-            usingStatementsToReinsert = usingStatementsToReinsert
-                 .Where(usingStatement => TextDocumentHelper.FirstOrDefaultMatch(textDocument, string.Format(patternFormat, usingStatement)) == null)
-                 .ToList();
+            usingStatementsToReinsert = [.. usingStatementsToReinsert.Where(usingStatement => TextDocumentHelper.FirstOrDefaultMatch(textDocument, string.Format(patternFormat, usingStatement)) == null)];
 
             if (usingStatementsToReinsert.Count > 0)
             {

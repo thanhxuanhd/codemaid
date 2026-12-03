@@ -2,7 +2,9 @@
  
 <div id="mainFeatures"><a title="codemaid.net" href="https://www.codemaid.net" target="_blank"><img src="https://www.codemaid.net/wp-content/uploads/2021/11/about.png" alt="codemaid.net" /></a></div>
 <div>For more details, please visit: <a title="codemaid.net" href="https://www.codemaid.net" target="_blank"> https://www.codemaid.net</a></div>
-<p>Currently supports VS2019 and VS2022.</p>
+<p>Currently supports VS2026.</p>
+<p>Upgrading to v13.0: this is a breaking release. CodeMaid now supports Visual Studio 2026 only (published as CodeMaid VS2026); support for Visual Studio 2019 and 2022 has been removed.</p>
+<p>For Visual Studio 2019 and 2022, the last supported version is v12.0.</p>
 <p>For Visual Studio 2017, the last supported version is <a href="https://github.com/codecadwallader/codemaid/releases/download/v11.2/CodeMaid.v11.2.231.vsix" target="_blank"> v11.2</a>.</p>
 <p>For Visual Studio 2012/2013/2015, the last supported version is <a href="https://github.com/codecadwallader/codemaid/releases/download/v10.6/CodeMaid.v10.6.144.vsix" target="_blank"> v10.6</a>.</p>
 <p>For Visual Studio 2010, the last supported version is <a href="https://github.com/codecadwallader/codemaid/releases/download/v0.8.1/CodeMaid_v0.8.1.vsix" target="_blank"> v0.8.1</a>.</p>

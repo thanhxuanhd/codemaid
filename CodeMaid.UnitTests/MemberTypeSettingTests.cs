@@ -12,7 +12,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests
             var memberTypeSetting = new MemberTypeSetting("Fields", "Member Variables", 1);
             Assert.IsNotNull(memberTypeSetting);
 
-            var serializedString = (string)memberTypeSetting;
+            string serializedString = (string)memberTypeSetting;
             Assert.IsFalse(string.IsNullOrWhiteSpace(serializedString));
         }
 
@@ -24,9 +24,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests
             var memberTypeSetting = (MemberTypeSetting)serializedString;
 
             Assert.IsNotNull(memberTypeSetting);
-            Assert.AreEqual(memberTypeSetting.DefaultName, "Fields");
-            Assert.AreEqual(memberTypeSetting.EffectiveName, "Member Variables");
-            Assert.AreEqual(memberTypeSetting.Order, 1);
+            Assert.AreEqual("Fields", memberTypeSetting.DefaultName);
+            Assert.AreEqual("Member Variables", memberTypeSetting.EffectiveName);
+            Assert.AreEqual(1, memberTypeSetting.Order);
         }
     }
 }

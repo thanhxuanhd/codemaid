@@ -66,10 +66,10 @@ namespace SteveCadwallader.CodeMaid.Integration.Events
             Instance = new RunningDocumentTableEventListener(package);
 
             // This listener services multiple features, watching if any of them switched.
-            await package.SettingsMonitor.WatchAsync<bool>(new[] {
+            await package.SettingsMonitor.WatchAsync<bool>([
                 nameof(Settings.Default.Feature_SettingCleanupOnSave),
                 nameof(Settings.Default.Feature_SpadeToolWindow)
-            }, async values =>
+            ], async values =>
             {
                 await Instance.SwitchAsync(values.Any(v => v));
             });
@@ -153,7 +153,7 @@ namespace SteveCadwallader.CodeMaid.Integration.Events
         private Document GetDocumentFromCookie(uint docCookie)
         {
             // Retrieve document information from the cookie to get the full document name.
-            var documentName = RunningDocumentTable.GetDocumentInfo(docCookie).Moniker;
+            string documentName = RunningDocumentTable.GetDocumentInfo(docCookie).Moniker;
 
             // Search against the IDE documents to find the object that matches the full document name.
             return Package.IDE.Documents.OfType<Document>().FirstOrDefault(x => x.FullName == documentName);

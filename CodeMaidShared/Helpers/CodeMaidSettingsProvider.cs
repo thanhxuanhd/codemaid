@@ -31,9 +31,9 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             try
             {
-                var solutionSettingsPath = SettingsContextHelper.GetSolutionSettingsPath(context);
-                var userSettingsPath = SettingsContextHelper.GetUserSettingsPath();
-                var sectionName = GetSectionName(context);
+                string solutionSettingsPath = SettingsContextHelper.GetSolutionSettingsPath(context);
+                string userSettingsPath = SettingsContextHelper.GetUserSettingsPath();
+                string sectionName = GetSectionName(context);
 
                 var userSettings = ReadSettingsFromFile(userSettingsPath, sectionName);
                 var solutionSettings = ReadSettingsFromFile(solutionSettingsPath, sectionName);
@@ -64,8 +64,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             try
             {
-                var settingsPath = SettingsContextHelper.GetSolutionSettingsPath(context) ?? SettingsContextHelper.GetUserSettingsPath();
-                var sectionName = GetSectionName(context);
+                string settingsPath = SettingsContextHelper.GetSolutionSettingsPath(context) ?? SettingsContextHelper.GetUserSettingsPath();
+                string sectionName = GetSectionName(context);
 
                 WriteSettingsToFile(settingsPath, sectionName, values);
             }

@@ -1,0 +1,35 @@
+<Project>
+  <!--
+    Shared build settings for every project in the repository.
+
+    CodeMaid is an in-process Visual Studio extension. Visual Studio 2026 hosts
+    in-process extensions on .NET Framework 4.8, so the product assemblies target net48.
+    The build itself requires the .NET 11 SDK, which provides the C# 15 compiler.
+  -->
+  <PropertyGroup>
+    <MinimumDotNetSdkVersion>11.0.100</MinimumDotNetSdkVersion>
+
+    <LangVersion>15</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)CodeMaid.snk</AssemblyOriginatorKeyFile>
+
+    <!-- Assembly attributes come from GlobalAssemblyInfo.cs and Properties\AssemblyInfo.cs. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!--
+    MSBuild resolves the SDK before it reads this file, so a props file cannot pick an SDK
+    version the way global.json does. This fails the build early with a clear message when
+    an older SDK is resolved.
+  -->
+  <Target Name="EnsureMinimumDotNetSdk"
+          BeforeTargets="Restore;_CheckForInvalidConfigurationAndPlatform"
+          Condition="'$(NETCoreSdkVersion)' != '' And $([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '$(MinimumDotNetSdkVersion)'))">
+    <Error Text="CodeMaid requires the .NET SDK $(MinimumDotNetSdkVersion) or later, but the resolved SDK is $(NETCoreSdkVersion). Install the .NET 11 SDK (or Visual Studio 2026)." />
+  </Target>
+</Project>

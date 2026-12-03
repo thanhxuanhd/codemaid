@@ -176,7 +176,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Digging
         /// </returns>
         private ICodeItemParent FindCodeItemParentFromCollapsible(ICollapsible collapsible)
         {
-            var startLine = GetStartLineForCollapsible(collapsible);
+            int startLine = GetStartLineForCollapsible(collapsible);
 
             return _codeItemParents.FirstOrDefault(x => x.StartLine == startLine);
         }
@@ -222,7 +222,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Digging
         private static int GetStartLineForCollapsible(ICollapsible collapsible)
         {
             var startPoint = collapsible.Extent.GetStartPoint(collapsible.Extent.TextBuffer.CurrentSnapshot);
-            var line = startPoint.Snapshot.GetLineNumberFromPosition(startPoint.Position) + 1;
+            int line = startPoint.Snapshot.GetLineNumberFromPosition(startPoint.Position) + 1;
 
             return line;
         }

@@ -130,25 +130,25 @@ namespace SteveCadwallader.CodeMaid.Helpers
         /// <returns>The number of lines to skip</returns>
         internal static int GetNbLinesToSkip(string startOfLine, string text, IEnumerable<string> limits)
         {
-            var max = GetLowestIndex(text, limits);
-            var potentialTextBlock = text.Substring(0, max);
-            var lastIndex = potentialTextBlock.LastIndexOf(startOfLine);
+            int max = GetLowestIndex(text, limits);
+            string potentialTextBlock = text.Substring(0, max);
+            int lastIndex = potentialTextBlock.LastIndexOf(startOfLine);
 
             if (lastIndex == -1)
             {
                 return 0;
             }
 
-            var relevantTextBlock = potentialTextBlock.Substring(0, lastIndex);
+            string relevantTextBlock = potentialTextBlock.Substring(0, lastIndex);
 
             return Regex.Matches(relevantTextBlock, Environment.NewLine).Count + 1;
         }
 
         private static IEnumerable<string> GetEmptyLines(IEnumerable<string> lines, int nbLinesToSkip)
         {
-            List<string> result = new List<string>();
+            List<string> result = new();
 
-            foreach (var line in lines.Skip(nbLinesToSkip))
+            foreach (string line in lines.Skip(nbLinesToSkip))
             {
                 if (!string.IsNullOrWhiteSpace(line))
                 {
@@ -181,7 +181,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
             header.AddRange(GetEmptyLines(lines, 0));
             header.AddRange(GetLinesStartingWith(commentSyntax, lines, header.Count));
 
-            var nbChar = 0;
+            int nbChar = 0;
 
             if (header.Count() == 0)
             {
@@ -213,7 +213,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
             header.AddRange(GetEmptyLines(lines, 0));
 
-            foreach (var line in lines.Skip(header.Count()))
+            foreach (string line in lines.Skip(header.Count()))
             {
                 header.Add(line);
 
@@ -223,7 +223,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
                 }
             }
 
-            var nbChar = 0;
+            int nbChar = 0;
 
             if (header.Count() == 0)
             {
@@ -243,7 +243,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
             var header = new List<string>();
             header.AddRange(GetLinesStartingWith(commentSyntax, lines));
 
-            var nbChar = 0;
+            int nbChar = 0;
             header.ToList().ForEach(x => nbChar += x.Length + 1);
 
             return nbChar == 0 ? 0 : nbChar + 1;
@@ -253,16 +253,16 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             text = SkipUsings(text);
 
-            var startIndex = text.IndexOf(commentSyntaxStart);
-            var endIndex = text.IndexOf(commentSyntaxEnd);
+            int startIndex = text.IndexOf(commentSyntaxStart);
+            int endIndex = text.IndexOf(commentSyntaxEnd);
 
             if (startIndex == -1 || endIndex == -1)
             {
                 return 0;
             }
 
-            var header = text.Substring(startIndex, endIndex - startIndex);
-            var nbNewLines = Regex.Matches(header, Environment.NewLine).Count;
+            string header = text.Substring(startIndex, endIndex - startIndex);
+            int nbNewLines = Regex.Matches(header, Environment.NewLine).Count;
 
             if (header.Length == 0 && nbNewLines == 0)
             {
@@ -274,9 +274,9 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
         private static IEnumerable<string> GetLinesStartingWith(string pattern, IEnumerable<string> lines, int nbLinesToSkip = 0)
         {
-            List<string> result = new List<string>();
+            List<string> result = new();
 
-            foreach (var line in lines.Skip(nbLinesToSkip))
+            foreach (string line in lines.Skip(nbLinesToSkip))
             {
                 if (!line.StartsWith(pattern))
                 {
@@ -297,11 +297,11 @@ namespace SteveCadwallader.CodeMaid.Helpers
         /// <returns>Lowest index of all the limits found</returns>
         private static int GetLowestIndex(string text, IEnumerable<string> limits)
         {
-            List<int> indexes = new List<int>();
+            List<int> indexes = new();
 
-            foreach (var limit in limits)
+            foreach (string limit in limits)
             {
-                var limitIndex = text.IndexOf(limit);
+                int limitIndex = text.IndexOf(limit);
 
                 if (limitIndex > -1)
                 {
@@ -321,9 +321,9 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             // we cannot simply look for the last using since it can be used inside the code
             // so we look for the last using before namespace
-            var namespaceIndex = document.IndexOf("namespace ");
-            var startIndex = 0;
-            var lastUsingIndex = 0;
+            int namespaceIndex = document.IndexOf("namespace ");
+            int startIndex = 0;
+            int lastUsingIndex = 0;
 
             while (startIndex < namespaceIndex)
             {
@@ -336,7 +336,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
                 }
             }
 
-            var afterUsingIndex = 0;
+            int afterUsingIndex = 0;
 
             if (lastUsingIndex > 0)
             {
@@ -348,7 +348,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
         private static IEnumerable<string> SplitLines(string text)
         {
-            var separator = new string[] { Environment.NewLine };
+            string[] separator = [Environment.NewLine];
 
             return text.Split(separator, StringSplitOptions.None);
         }

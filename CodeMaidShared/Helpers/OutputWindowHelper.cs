@@ -49,7 +49,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         /// <param name="ex">The exception that was handled.</param>
         internal static void ExceptionWriteLine(string message, Exception ex)
         {
-            var exceptionMessage = $"{message}: {ex}";
+            string exceptionMessage = $"{message}: {ex}";
 
             WriteLine(Resources.HandledException, exceptionMessage);
         }
@@ -74,7 +74,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
                 return null;
             }
 
-            Guid outputPaneGuid = new Guid(PackageGuids.GuidCodeMaidOutputPane.ToByteArray());
+            Guid outputPaneGuid = new(PackageGuids.GuidCodeMaidOutputPane.ToByteArray());
 
             outputWindow.CreatePane(ref outputPaneGuid, "CodeMaid", 1, 1);
             outputWindow.GetPane(ref outputPaneGuid, out IVsOutputWindowPane windowPane);
@@ -94,7 +94,16 @@ namespace SteveCadwallader.CodeMaid.Helpers
             {
                 string outputMessage = $"[CodeMaid {category} {DateTime.Now.ToString("hh:mm:ss tt")}] {message}{Environment.NewLine}";
 
-                outputWindowPane.OutputString(outputMessage);
+                // Messages are written from any thread (e.g. background code model builds), so use
+                // the free-threaded API that does not pump messages, as Visual Studio recommends.
+                if (outputWindowPane is IVsOutputWindowPaneNoPump noPumpPane)
+                {
+                    noPumpPane.OutputStringNoPump(outputMessage);
+                }
+                else
+                {
+                    outputWindowPane.OutputStringThreadSafe(outputMessage);
+                }
             }
         }
 

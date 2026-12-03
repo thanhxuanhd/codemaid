@@ -57,7 +57,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         /// <param name="textDocument">The text document to update.</param>
         internal void UpdateFileHeader(TextDocument textDocument)
         {
-            var settingsFileHeader = FileHeaderHelper.GetFileHeaderFromSettings(textDocument);
+            string settingsFileHeader = FileHeaderHelper.GetFileHeaderFromSettings(textDocument);
             if (string.IsNullOrWhiteSpace(settingsFileHeader))
             {
                 return;
@@ -85,7 +85,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
 
         private int GetHeaderLength(TextDocument textDocument, bool skipUsings)
         {
-            var headerBlock = ReadTextBlock(textDocument);
+            string headerBlock = ReadTextBlock(textDocument);
             var language = textDocument.GetCodeLanguage();
 
             return FileHeaderHelper.GetHeaderLength(language, headerBlock, skipUsings);
@@ -95,13 +95,13 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         {
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
 
-            var currentHeaderLength = GetHeaderLength(textDocument, skipUsings);
+            int currentHeaderLength = GetHeaderLength(textDocument, skipUsings);
 
             var headerBlockStart = textDocument.StartPoint.CreateEditPoint();
 
             if (skipUsings)
             {
-                var nbLinesToSkip = GetNbLinesToSkip(textDocument);
+                int nbLinesToSkip = GetNbLinesToSkip(textDocument);
 
                 headerBlockStart.MoveToLineAndOffset(nbLinesToSkip + 1, 1);
             }
@@ -111,7 +111,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
 
         private int GetNbLinesToSkip(TextDocument textDocument)
         {
-            var docHeadBlock = ReadTextBlock(textDocument);
+            string docHeadBlock = ReadTextBlock(textDocument);
 
             return FileHeaderHelper.GetNbLinesToSkip("using ", docHeadBlock, new List<string> { "namespace ", "[assembly:" });
         }
@@ -143,7 +143,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         {
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
 
-            var currentHeader = GetCurrentHeader(textDocument, true).Trim();
+            string currentHeader = GetCurrentHeader(textDocument, true).Trim();
 
             if (currentHeader.StartsWith(settingsFileHeader.Trim()))
             {
@@ -151,7 +151,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
             }
 
             var headerBlockStart = textDocument.StartPoint.CreateEditPoint();
-            var nbLinesToSkip = GetNbLinesToSkip(textDocument);
+            int nbLinesToSkip = GetNbLinesToSkip(textDocument);
 
             headerBlockStart.MoveToLineAndOffset(nbLinesToSkip + 1, 1);
 
@@ -168,7 +168,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
 
             var cursor = textDocument.StartPoint.CreateEditPoint();
-            var existingFileHeader = cursor.GetText(settingsFileHeader.Length);
+            string existingFileHeader = cursor.GetText(settingsFileHeader.Length);
 
             if (!existingFileHeader.StartsWith(settingsFileHeader.Trim()))
             {
@@ -185,7 +185,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         {
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
 
-            var maxNbLines = Math.Min(HeaderMaxNbLines, textDocument.EndPoint.Line);
+            int maxNbLines = Math.Min(HeaderMaxNbLines, textDocument.EndPoint.Line);
             var blockStart = textDocument.StartPoint.CreateEditPoint();
 
             return blockStart.GetLines(1, maxNbLines);
@@ -220,8 +220,8 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         {
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
 
-            var currentHeader = GetCurrentHeader(textDocument, true).Trim();
-            var newHeader = settingsFileHeader.Trim();
+            string currentHeader = GetCurrentHeader(textDocument, true).Trim();
+            string newHeader = settingsFileHeader.Trim();
 
             if (string.Equals(currentHeader, newHeader))
             {
@@ -229,11 +229,11 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
             }
 
             var headerBlockStart = textDocument.StartPoint.CreateEditPoint();
-            var nbLinesToSkip = GetNbLinesToSkip(textDocument);
+            int nbLinesToSkip = GetNbLinesToSkip(textDocument);
 
             headerBlockStart.MoveToLineAndOffset(nbLinesToSkip + 1, 1);
 
-            var currentHeaderLength = GetHeaderLength(textDocument, true);
+            int currentHeaderLength = GetHeaderLength(textDocument, true);
 
             if (!settingsFileHeader.StartsWith(Environment.NewLine))
             {
@@ -247,8 +247,8 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         {
             Microsoft.VisualStudio.Shell.ThreadHelper.ThrowIfNotOnUIThread();
 
-            var currentHeader = GetCurrentHeader(textDocument, false).Trim();
-            var newHeader = settingsFileHeader.Trim();
+            string currentHeader = GetCurrentHeader(textDocument, false).Trim();
+            string newHeader = settingsFileHeader.Trim();
 
             if (string.Equals(currentHeader, newHeader))
             {
@@ -256,7 +256,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
             }
 
             var headerBlockStart = textDocument.StartPoint.CreateEditPoint();
-            var currentHeaderLength = GetHeaderLength(textDocument, false);
+            int currentHeaderLength = GetHeaderLength(textDocument, false);
 
             headerBlockStart.ReplaceText(currentHeaderLength, settingsFileHeader, (int)vsEPReplaceTextOptions.vsEPReplaceTextKeepMarkers);
         }

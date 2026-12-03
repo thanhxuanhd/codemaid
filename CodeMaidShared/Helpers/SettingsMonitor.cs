@@ -13,7 +13,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         where TSetting : ApplicationSettingsBase
     {
         private readonly JoinableTaskFactory _joinableTaskFactory;
-        private readonly Dictionary<string[], Monitor> _monitors = new Dictionary<string[], Monitor>(new StringArrayComparer());
+        private readonly Dictionary<string[], Monitor> _monitors = new(new StringArrayComparer());
         private readonly TSetting _settings;
 
         public SettingsMonitor(TSetting settings, JoinableTaskFactory joinableTaskFactory)
@@ -25,8 +25,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
         public async Task WatchAsync<TValue>(Expression<Func<TSetting, TValue>> setting, Func<TValue, Task> changedCallback)
         {
-            var settingName = (setting.Body as MemberExpression).Member.Name;
-            await WatchAsync<TValue>(new[] { settingName }, async values => await changedCallback(values[0]));
+            string settingName = (setting.Body as MemberExpression).Member.Name;
+            await WatchAsync<TValue>([settingName], async values => await changedCallback(values[0]));
         }
 
         public async Task WatchAsync<TValue>(string[] settings, Func<TValue[], Task> changedCallback)
@@ -40,7 +40,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
         public async Task WatchAsync(string[] settings, Func<object[], Task> changedCallback)
         {
-            var values = FindValues(settings);
+            object[] values = FindValues(settings);
 
             await changedCallback(values);
 
@@ -60,8 +60,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
             foreach (var item in _monitors)
             {
                 var monitor = item.Value;
-                var oldValues = monitor.LastValues;
-                var newValues = FindValues(item.Key);
+                object[] oldValues = monitor.LastValues;
+                object[] newValues = FindValues(item.Key);
                 if (!Enumerable.SequenceEqual(oldValues, newValues))
                 {
                     monitor.LastValues = newValues;
@@ -72,15 +72,28 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
         private object[] FindValues(string[] settings) => Array.ConvertAll(settings, key => _settings[key]);
 
-        private async void OnSettingsSaving(object sender, CancelEventArgs e)
+        private void OnSettingsSaving(object sender, CancelEventArgs e)
         {
-            if (_joinableTaskFactory != null)
+            // An event handler cannot be awaited; the task observes and reports its own failures.
+            _ = NotifySettingsSavedAsync();
+        }
+
+        private async Task NotifySettingsSavedAsync()
+        {
+            try
             {
-                await _joinableTaskFactory.RunAsync(NotifySettingsChangedAsync);
+                if (_joinableTaskFactory != null)
+                {
+                    await _joinableTaskFactory.RunAsync(NotifySettingsChangedAsync);
+                }
+                else
+                {
+                    await NotifySettingsChangedAsync();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                await NotifySettingsChangedAsync();
+                OutputWindowHelper.ExceptionWriteLine("Unable to apply the changed settings", ex);
             }
         }
 

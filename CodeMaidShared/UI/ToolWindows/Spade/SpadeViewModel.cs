@@ -1,4 +1,5 @@
 using EnvDTE;
+using Microsoft.VisualStudio.Shell;
 using SteveCadwallader.CodeMaid.Logic.Digging;
 using SteveCadwallader.CodeMaid.Model.CodeItems;
 using SteveCadwallader.CodeMaid.Model.CodeTree;
@@ -180,7 +181,7 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
         /// </summary>
         private void RequestUpdatedOrganizedCodeItems()
         {
-            _codeTreeBuilderAsync.RetrieveCodeTreeAsync(new CodeTreeRequest(Document, RawCodeItems, SortOrder, NameFilter));
+            _codeTreeBuilderAsync.RetrieveCodeTreeInBackground(new CodeTreeRequest(Document, RawCodeItems, SortOrder, NameFilter));
         }
 
         /// <summary>
@@ -191,7 +192,8 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
         {
             if (Document == snapshot.Document)
             {
-                Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => OrganizedCodeItems = snapshot.CodeItems));
+                UIThreadHelper.Post(Package?.JoinableTaskFactory ?? ThreadHelper.JoinableTaskFactory, Dispatcher, DispatcherPriority.Background,
+                    () => OrganizedCodeItems = snapshot.CodeItems, "CodeMaid/Spade/UpdateOrganizedCodeItems");
             }
         }
 

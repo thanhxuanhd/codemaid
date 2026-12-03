@@ -207,6 +207,10 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
             // Package is not available at constructor time.
             if (Package != null)
             {
+                // Make this instance known to the package, so commands can reach it without
+                // re-entering FindToolWindow while the window is being created.
+                Package.RegisterSpade(this);
+
                 // Get an instance of the code model manager.
                 _codeModelManager = CodeModelManager.GetInstance(Package);
 
@@ -230,7 +234,7 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
                         }
 
                         return Task.CompletedTask;
-                    }));
+                    })).FileAndForget("CodeMaid/Spade/WatchFeature");
 
                 // Pass the package over to the view model.
                 _viewModel.Package = Package;
@@ -244,10 +248,22 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
                 if (Content is FrameworkElement spadeContent)
                 {
                     _viewModel.Dispatcher = spadeContent.Dispatcher;
-
-                    spadeContent.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(Package.ThemeManager.ApplyTheme));
                 }
             }
+        }
+
+        /// <summary>
+        /// Releases resources and unregisters this instance from the package.
+        /// </summary>
+        /// <param name="disposing">True if disposing managed resources.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                Package?.UnregisterSpade(this);
+            }
+
+            base.Dispose(disposing);
         }
 
         public override void ProvideSearchSettings(IVsUIDataSource pSearchSettings)
@@ -264,8 +280,6 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
         /// </summary>
         public void Refresh()
         {
-            Package?.ThemeManager.ApplyTheme();
-
             ConditionallyUpdateCodeModel(true);
         }
 
@@ -298,7 +312,7 @@ namespace SteveCadwallader.CodeMaid.UI.ToolWindows.Spade
                     _viewModel.IsLoading = true;
                 }
 
-                var codeItems = _codeModelManager.RetrieveAllCodeItemsAsync(Document, true);
+                var codeItems = _codeModelManager.RetrieveAllCodeItemsInBackground(Document, true);
                 if (codeItems != null)
                 {
                     UpdateViewModelRawCodeItems(codeItems);

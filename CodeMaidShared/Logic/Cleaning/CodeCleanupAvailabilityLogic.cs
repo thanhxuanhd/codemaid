@@ -22,20 +22,18 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         private readonly CodeMaidPackage _package;
 
         private readonly CachedSettingSet<string> _cleanupExclusions =
-            new CachedSettingSet<string>(() => Settings.Default.Cleaning_ExclusionExpression,
+            new(() => Settings.Default.Cleaning_ExclusionExpression,
                                          expression =>
-                                         expression.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                                         [.. expression.Split(["||"], StringSplitOptions.RemoveEmptyEntries)
                                                    .Select(x => x.Trim().ToLower())
-                                                   .Where(y => !string.IsNullOrEmpty(y))
-                                                   .ToList());
+                                                   .Where(y => !string.IsNullOrEmpty(y))]);
 
         private readonly CachedSettingSet<string> _cleanupInclusions =
-                    new CachedSettingSet<string>(() => Settings.Default.Cleaning_InclusionExpression,
+                    new(() => Settings.Default.Cleaning_InclusionExpression,
                                          expression =>
-                                         expression.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                                         [.. expression.Split(["||"], StringSplitOptions.RemoveEmptyEntries)
                                                    .Select(x => x.Trim().ToLower())
-                                                   .Where(y => !string.IsNullOrEmpty(y))
-                                                   .ToList());
+                                                   .Where(y => !string.IsNullOrEmpty(y))]);
 
         private EditorFactory _editorFactory;
 
@@ -168,7 +166,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
                 return false;
             }
 
-            var projectItemFileName = projectItem.GetFileName();
+            string projectItemFileName = projectItem.GetFileName();
 
             if (!projectItem.IsPhysicalFile())
             {
@@ -290,7 +288,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         private bool IsDocumentLanguageIncludedByOptions(Document document)
         {
             var projectItem = document.ProjectItem;
-            var extension = GetProjectItemExtension(projectItem);
+            string extension = GetProjectItemExtension(projectItem);
             if (extension.Equals(".php", StringComparison.CurrentCultureIgnoreCase))
             {
                 // Make an exception for PHP files - they may incorrectly return the HTML
@@ -392,7 +390,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
             var parentProjectItem = projectItem?.GetParentProjectItem();
             if (parentProjectItem == null) return false;
 
-            var extension = GetProjectItemExtension(parentProjectItem);
+            string extension = GetProjectItemExtension(parentProjectItem);
             if (extension.Equals(".tt", StringComparison.CurrentCultureIgnoreCase))
             {
                 return Settings.Default.Cleaning_ExcludeT4GeneratedCode;
@@ -408,7 +406,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
         /// <returns>True if the document language is included, otherwise false.</returns>
         private bool IsProjectItemLanguageIncludedByOptions(ProjectItem projectItem)
         {
-            var extension = GetProjectItemExtension(projectItem);
+            string extension = GetProjectItemExtension(projectItem);
             if (extension.Equals(".js", StringComparison.CurrentCultureIgnoreCase))
             {
                 // Make an exception for JavaScript files - they may incorrectly return the HTML
@@ -416,8 +414,8 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
                 return Settings.Default.Cleaning_IncludeJavaScript;
             }
 
-            var languageService = EditorFactory.GetLanguageService(extension);
-            var languageServiceGuid = languageService?.ToLowerInvariant();
+            string languageService = EditorFactory.GetLanguageService(extension);
+            string languageServiceGuid = languageService?.ToLowerInvariant();
             switch (languageServiceGuid)
             {
                 case "{694dd9b6-b865-4c5b-ad85-86356e9c88dc}": return Settings.Default.Cleaning_IncludeCSharp;
@@ -464,10 +462,10 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
                     CanRemember = true
                 };
 
-                var response = UIThread.Run(() =>
+                bool? response = UIThread.Run(() =>
                 {
                     var window = new YesNoPromptWindow { DataContext = viewModel };
-                    return window.ShowDialog();
+                    return window.ShowModal();
                 });
 
                 if (!response.HasValue)
@@ -477,7 +475,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Cleaning
 
                 if (viewModel.Remember)
                 {
-                    var preference = (int)(response.Value ? AskYesNo.Yes : AskYesNo.No);
+                    int preference = (int)(response.Value ? AskYesNo.Yes : AskYesNo.No);
 
                     Settings.Default.Cleaning_PerformPartialCleanupOnExternal = preference;
                     Settings.Default.Save();

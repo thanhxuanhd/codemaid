@@ -119,11 +119,11 @@ namespace SteveCadwallader.CodeMaid.UnitTests.Helpers
 
             bool[] values = null;
             int callbackTimes = 0;
-            await monitor.WatchAsync<bool>(new[]{
+            await monitor.WatchAsync<bool>([
                 nameof(Settings.Default.Feature_CleanupAllCode),
                 nameof(Settings.Default.Feature_CleanupOpenCode),
                 nameof(Settings.Default.Feature_CleanupSelectedCode)
-            }, v =>
+            ], v =>
             {
                 values = v;
                 callbackTimes++;

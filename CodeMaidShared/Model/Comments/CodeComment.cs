@@ -67,7 +67,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
 
             var formatterOptions = FormatterOptions
                 .FromSettings(Properties.Settings.Default)
-                .Set(o => o.IgnoreTokens = new[] { "TODO: " });
+                .Set(o => o.IgnoreTokens = ["TODO: "]);
 
             options?.Invoke(formatterOptions);
 
@@ -95,7 +95,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
                 throw new InvalidOperationException("Cannot format comment, the comment is not valid.");
             }
 
-            var originalText = _startPoint.GetText(_endPoint);
+            string originalText = _startPoint.GetText(_endPoint);
             var matches = _commentLineRegex.Matches(originalText).OfType<Match>().ToArray();
 
             var commentOptions = new CommentOptions
@@ -107,8 +107,8 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
             // Concatenate the comment lines without comment prefixes and see if the resulting bit
             // can be parsed as XML.
             ICommentLine line = null;
-            var lineTexts = matches.Select(m => m.Groups["line"].Value).ToArray();
-            var commentText = string.Join(Environment.NewLine, lineTexts);
+            string[] lineTexts = [.. matches.Select(m => m.Groups["line"].Value)];
+            string commentText = string.Join(Environment.NewLine, lineTexts);
             if (commentText.Contains('<'))
             {
                 try
@@ -189,8 +189,8 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
 
             do
             {
-                var line = current.Line;
-                var text = current.GetLine();
+                int line = current.Line;
+                string text = current.GetLine();
 
                 var match = _commentLineRegex.Match(text);
                 if (match.Success)
@@ -198,7 +198,7 @@ namespace SteveCadwallader.CodeMaid.Model.Comments
                     // Cancel the expansion if the prefix does not match. This takes priority over
                     // the initial spacer check to allow formatting comments adjacent to Stylecop
                     // SA1626 style commented code.
-                    var currentPrefix = match.Groups["prefix"].Value.TrimStart();
+                    string currentPrefix = match.Groups["prefix"].Value.TrimStart();
                     if (prefix != null && !string.Equals(prefix, currentPrefix))
                     {
                         break;

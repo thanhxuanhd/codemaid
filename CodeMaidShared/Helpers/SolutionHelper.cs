@@ -59,7 +59,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
             var children = GetChildren(parentItem);
 
             // Then recurse through all children.
-            foreach (var childItem in children)
+            foreach (object childItem in children)
             {
                 projectItems.AddRange(GetItemsRecursively<T>(childItem));
             }
@@ -77,7 +77,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
             var selectedProjectItems = new List<ProjectItem>();
             var selectedUIHierarchyItems = UIHierarchyHelper.GetSelectedUIHierarchyItems(package);
 
-            foreach (var item in selectedUIHierarchyItems.Select(uiHierarchyItem => uiHierarchyItem.Object))
+            foreach (object item in selectedUIHierarchyItems.Select(uiHierarchyItem => uiHierarchyItem.Object))
             {
                 selectedProjectItems.AddRange(GetItemsRecursively<ProjectItem>(item));
             }
@@ -113,14 +113,14 @@ namespace SteveCadwallader.CodeMaid.Helpers
             var solution = parentItem as Solution;
             if (solution?.Projects != null)
             {
-                return solution.Projects.Cast<Project>().Cast<object>().ToList();
+                return [.. solution.Projects.Cast<Project>().Cast<object>()];
             }
 
             // Next check if the item is a project.
             var project = parentItem as Project;
             if (project?.ProjectItems != null)
             {
-                return project.ProjectItems.Cast<ProjectItem>().Cast<object>().ToList();
+                return [.. project.ProjectItems.Cast<ProjectItem>().Cast<object>()];
             }
 
             // Next check if the item is a project item.
@@ -129,18 +129,18 @@ namespace SteveCadwallader.CodeMaid.Helpers
                 // Standard projects.
                 if (projectItem.ProjectItems != null)
                 {
-                    return projectItem.ProjectItems.Cast<ProjectItem>().Cast<object>().ToList();
+                    return [.. projectItem.ProjectItems.Cast<ProjectItem>().Cast<object>()];
                 }
 
                 // Projects within a solution folder.
                 if (projectItem.SubProject != null)
                 {
-                    return new[] { projectItem.SubProject };
+                    return [projectItem.SubProject];
                 }
             }
 
             // Otherwise return an empty array.
-            return new object[0];
+            return [];
         }
 
         #endregion Private Methods

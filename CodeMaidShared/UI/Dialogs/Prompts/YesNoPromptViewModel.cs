@@ -1,9 +1,4 @@
-﻿using System.Drawing;
-using System.Windows;
-using System.Windows.Interop;
-using System.Windows.Media.Imaging;
-
-namespace SteveCadwallader.CodeMaid.UI.Dialogs.Prompts
+﻿namespace SteveCadwallader.CodeMaid.UI.Dialogs.Prompts
 {
     /// <summary>
     /// A view model for providing a yes no prompt.
@@ -29,13 +24,6 @@ namespace SteveCadwallader.CodeMaid.UI.Dialogs.Prompts
             get { return GetPropertyValue<string>(); }
             set { SetPropertyValue(value); }
         }
-
-        private BitmapSource _iconSource;
-
-        /// <summary>
-        /// Gets the icon source.
-        /// </summary>
-        public BitmapSource IconSource => _iconSource ?? (_iconSource = Imaging.CreateBitmapSourceFromHIcon(SystemIcons.Question.Handle, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions()));
 
         /// <summary>
         /// Gets or sets a flag indicating if the result can be remembered.

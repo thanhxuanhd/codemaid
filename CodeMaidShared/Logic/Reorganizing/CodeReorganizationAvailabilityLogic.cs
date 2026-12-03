@@ -173,10 +173,10 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
                     CanRemember = true
                 };
 
-                var response = UIThread.Run(() =>
+                bool? response = UIThread.Run(() =>
                 {
                     var window = new YesNoPromptWindow { DataContext = viewModel };
-                    return window.ShowDialog();
+                    return window.ShowModal();
                 });
 
                 if (!response.HasValue)
@@ -186,7 +186,7 @@ namespace SteveCadwallader.CodeMaid.Logic.Reorganizing
 
                 if (viewModel.Remember)
                 {
-                    var preference = (int)(response.Value ? AskYesNo.Yes : AskYesNo.No);
+                    int preference = (int)(response.Value ? AskYesNo.Yes : AskYesNo.No);
 
                     Settings.Default.Reorganizing_PerformWhenPreprocessorConditionals = preference;
                     Settings.Default.Save();

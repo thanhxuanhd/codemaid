@@ -1,4 +1,4 @@
-using SteveCadwallader.CodeMaid.UI.Dialogs.Options;
+using Microsoft.VisualStudio.Shell;
 using SteveCadwallader.CodeMaid.UI.Dialogs.Options.Digging;
 using System.Threading.Tasks;
 
@@ -41,7 +41,9 @@ namespace SteveCadwallader.CodeMaid.Integration.Commands
         {
             base.OnExecute();
 
-            new OptionsWindow { DataContext = new OptionsViewModel(Package, typeof(DiggingViewModel)) }.ShowModal();
+            ThreadHelper.ThrowIfNotOnUIThread();
+
+            Package.OptionsForceLoad?.Show(typeof(DiggingViewModel));
         }
     }
 }

@@ -98,10 +98,10 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
         {
             base.LoadLazyInitializedValues();
 
-            var c = Complexity;
-            var ic = IsConstructor;
-            var id = IsDestructor;
-            var ieii = IsExplicitInterfaceImplementation;
+            int c = Complexity;
+            bool ic = IsConstructor;
+            bool id = IsDestructor;
+            bool ieii = IsExplicitInterfaceImplementation;
             var ok = OverrideKind;
             var p = Parameters;
         }

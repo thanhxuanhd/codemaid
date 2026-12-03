@@ -65,7 +65,7 @@ namespace SteveCadwallader.CodeMaid.Integration.Commands
 
             if (activeTextDocument != null && activeTextDocument.Selection != null)
             {
-                var prefix = CodeCommentHelper.GetCommentPrefix(activeTextDocument);
+                string prefix = CodeCommentHelper.GetCommentPrefix(activeTextDocument);
                 if (prefix != null)
                 {
                     var selection = activeTextDocument.Selection;

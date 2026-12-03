@@ -223,7 +223,7 @@ namespace SteveCadwallader.CodeMaid.UI.Dialogs.Options.Reorganizing
         {
             int index = 1;
 
-            foreach (var memberType in MemberTypes)
+            foreach (object memberType in MemberTypes)
             {
                 var memberTypeSetting = memberType as MemberTypeSetting;
                 if (memberTypeSetting != null)

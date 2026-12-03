@@ -1,0 +1,115 @@
+<Project>
+  <!--
+    The SDK is imported explicitly so the VSSDK targets can be imported after Sdk.targets,
+    as the VSIX build requires.
+  -->
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <!-- Visual Studio 2026 loads in-process extensions on .NET Framework 4.8. -->
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SteveCadwallader.CodeMaid</RootNamespace>
+    <AssemblyName>SteveCadwallader.CodeMaid.VS2026</AssemblyName>
+    <UICulture>en-US</UICulture>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- resx and the shared XAML are listed explicitly to keep their resource names stable. -->
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+
+    <!-- VSIX packaging -->
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+    <UseCodebase>true</UseCodebase>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <IncludeDebugSymbolsInVSIXContainer>true</IncludeDebugSymbolsInVSIXContainer>
+    <IncludeDebugSymbolsInLocalVSIXDeployment>true</IncludeDebugSymbolsInLocalVSIXDeployment>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+    <CopyOutputSymbolsToOutputDirectory>false</CopyOutputSymbolsToOutputDirectory>
+    <DeployExtension Condition="'$(Configuration)' == 'Debug'">true</DeployExtension>
+    <DeployExtension Condition="'$(Configuration)' != 'Debug'">false</DeployExtension>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Design" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.SDK" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" IncludeAssets="runtime; build; native; contentfiles; analyzers" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
+    <PackageReference Include="PolySharp" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers" />
+  </ItemGroup>
+
+  <!-- Code shared from the repository root and the asset folder. -->
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
+    <Compile Include="..\CodeMaid\CodeMaid.cs" Link="CodeMaid.cs" AutoGen="True" DesignTime="True" DependentUpon="CodeMaid.vsct" />
+    <None Include="..\CodeMaid.snk" Link="Properties\CodeMaid.snk" />
+  </ItemGroup>
+
+  <!-- WPF image resources: tool window icons (CodeMaid.imagemanifest) and the about box. Everything else uses the VS image catalog. -->
+  <ItemGroup>
+    <Resource Include="..\CodeMaid\Integration\**\*.png" Link="Integration\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Resource Include="source.extension.ico" DependentUpon="source.extension.vsixmanifest" />
+  </ItemGroup>
+
+  <!-- VSIX content, commands and manifest. -->
+  <ItemGroup>
+    <Content Include="..\LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="Always" IncludeInVSIX="true" />
+    <Content Include="..\CodeMaid\CodeMaid.png" Link="CodeMaid.png" CopyToOutputDirectory="Always" IncludeInVSIX="true" />
+    <Content Include="..\CodeMaid\CodeMaid_Large.png" Link="CodeMaid_Large.png" CopyToOutputDirectory="Always" IncludeInVSIX="true" />
+    <Content Include="..\CodeMaid\CodeMaid.imagemanifest" Link="CodeMaid.imagemanifest" IncludeInVSIX="true" />
+    <Content Include="..\CodeMaid\zh-Hans\extension.vsixlangpack" Link="zh-Hans\extension.vsixlangpack" CopyToOutputDirectory="Always" IncludeInVSIX="true" />
+
+    <None Include="..\CodeMaid\CodeMaid.vsct" Link="CodeMaid.vsct" Generator="VsctGenerator" LastGenOutput="CodeMaid.cs" />
+    <VSCTCompile Include="..\CodeMaid\CodeMaid.en-US.vsct" Link="CodeMaid.en-US.vsct" ResourceName="Menus.ctmenu" DependentUpon="CodeMaid.vsct" />
+    <VSCTCompile Include="..\CodeMaid\CodeMaid.zh-Hans.vsct" Link="CodeMaid.zh-Hans.vsct" ResourceName="Menus.ctmenu" DependentUpon="CodeMaid.vsct" />
+
+    <None Update="source.extension.vsixmanifest" Generator="VsixManifestGenerator" LastGenOutput="source.extension.resx" />
+    <Compile Update="source.extension.cs" DependentUpon="source.extension.vsixmanifest" />
+    <None Remove="source.extension.ico;source.extension.resx;source.extension.*.resx" />
+    <None Include="source.extension.resx" DependentUpon="source.extension.vsixmanifest" />
+    <EmbeddedResource Include="source.extension.en-US.resx" MergeWithCTO="true" LogicalName="VSPackage.en-US.resources" DependentUpon="source.extension.vsixmanifest" />
+    <EmbeddedResource Include="source.extension.zh-Hans.resx" MergeWithCTO="true" LogicalName="VSPackage.zh-Hans.resources" DependentUpon="source.extension.vsixmanifest" />
+  </ItemGroup>
+
+  <Import Project="..\CodeMaidShared\CodeMaidShared.projitems" Label="Shared" />
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
+
+  <!--
+    With UICulture set, WPF writes every compiled page and image into the en-US satellite's
+    .g.en-US.resources. Pages that reference CodeMaid types arrive from MarkupCompilePass2, the
+    rest (and all images) from FileClassification. Incremental builds have been seen to write the
+    file with only the first group and then keep it as up to date, which loads fine until a dialog
+    such as About fails with "Cannot locate resource". So: fail the build if anything is missing,
+    and otherwise regenerate the file on every build so a bad copy cannot survive.
+  -->
+  <Target Name="CodeMaidEnsureCompleteWpfResources"
+          BeforeTargets="SatelliteResourceGeneration"
+          Condition="'$(UICulture)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_CodeMaidExpectedWpfResource Include="@(Page->'%(Filename).baml')" />
+      <_CodeMaidExpectedWpfResource Include="@(Resource->'%(Filename)%(Extension)')" />
+      <_CodeMaidActualWpfResource Include="@(SatelliteEmbeddedFiles->'%(Filename)%(Extension)')" />
+      <_CodeMaidMissingWpfResource Include="@(_CodeMaidExpectedWpfResource)" Exclude="@(_CodeMaidActualWpfResource)" />
+    </ItemGroup>
+
+    <Error Condition="'@(_CodeMaidMissingWpfResource)' != ''"
+           Text="WPF resources are incomplete for this incremental build (missing: @(_CodeMaidMissingWpfResource, ', ')). Rebuild CodeMaid.VS2026." />
+
+    <Delete Files="$(IntermediateOutputPath)$(AssemblyName).g.$(UICulture).resources" />
+  </Target>
+</Project>

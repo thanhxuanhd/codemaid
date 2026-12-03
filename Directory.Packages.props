@@ -1,0 +1,24 @@
+<Project>
+  <!-- Central package versions. See https://learn.microsoft.com/nuget/consume-packages/central-package-management -->
+  <ItemGroup Label="Visual Studio extensibility">
+    <!-- The 18.x SDK line matches the supported Visual Studio: 2026 (18.x) only. -->
+    <PackageVersion Include="Microsoft.VisualStudio.SDK" Version="18.12.1606" />
+    <!-- Build-time only. -->
+    <PackageVersion Include="Microsoft.VSSDK.BuildTools" Version="18.12.1606" />
+    <PackageVersion Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
+  </ItemGroup>
+
+  <ItemGroup Label="Language polyfills">
+    <!-- Supplies the compiler attributes newer C# features need on .NET Framework 4.8. -->
+    <PackageVersion Include="PolySharp" Version="1.17.1" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageVersion Include="NSubstitute" Version="6.2.0" />
+  </ItemGroup>
+</Project>

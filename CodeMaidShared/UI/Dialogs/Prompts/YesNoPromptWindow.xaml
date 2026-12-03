@@ -4,50 +4,38 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
         xmlns:platformUI="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0"
+        xmlns:imaging="clr-namespace:Microsoft.VisualStudio.Imaging;assembly=Microsoft.VisualStudio.Imaging"
+        xmlns:catalog="clr-namespace:Microsoft.VisualStudio.Imaging;assembly=Microsoft.VisualStudio.ImageCatalog"
+        xmlns:theming="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Imaging"
         xmlns:ui="clr-namespace:SteveCadwallader.CodeMaid.UI"
         xmlns:cnv="clr-namespace:SteveCadwallader.CodeMaid.UI.Converters"
         xmlns:local="clr-namespace:SteveCadwallader.CodeMaid.UI.Dialogs.Prompts"
-        xmlns:p="clr-namespace:SteveCadwallader.CodeMaid.Properties"
+        ui:VsTheme.UseVsTheme="True"
         d:DataContext="{d:DesignInstance local:YesNoPromptViewModel, IsDesignTimeCreatable=False}"
-        Icon="/source.extension.ico" Title="{Binding Title}"
-        TextElement.FontFamily="{Binding General_Font, Source={x:Static p:Settings.Default}}"
-        Height="190" Width="400" ShowInTaskbar="False" WindowStartupLocation="CenterScreen"
+        Title="{Binding Title}"
+        MinHeight="160" Width="440" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
         ui:WindowAttachedProperties.DialogResult="{Binding DialogResult}"
         FocusManager.FocusedElement="{Binding ElementName=noButton}">
-    <platformUI:DialogWindow.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/UI/Themes/CodeMaidCoreTheme.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </platformUI:DialogWindow.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Style="{DynamicResource CodeMaidDialogFooterStyle}">
+            <DockPanel LastChildFill="False">
+                <CheckBox DockPanel.Dock="Left" Content="_Remember this next time?" VerticalAlignment="Center"
+                          IsChecked="{Binding Remember}"
+                          Visibility="{Binding CanRemember, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}" />
 
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+                <Button x:Name="noButton" DockPanel.Dock="Right" Content="_No" Margin="8,0,0,0" IsCancel="True"
+                        Command="{Binding SetDialogResultCommand}" CommandParameter="False" />
+                <Button DockPanel.Dock="Right" Content="_Yes"
+                        Command="{Binding SetDialogResultCommand}" CommandParameter="True" />
+            </DockPanel>
+        </Border>
 
-        <DockPanel Margin="10">
-            <Image Source="{Binding IconSource}" Height="32" Width="32" Margin="0,0,10,0" />
+        <DockPanel Margin="16,16,16,20">
+            <imaging:CrispImage DockPanel.Dock="Left" Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Top"
+                                Moniker="{x:Static catalog:KnownMonikers.StatusHelp}"
+                                theming:ImageThemingUtilities.ImageBackgroundColor="{DynamicResource {x:Static platformUI:ThemedDialogColors.WindowPanelColorKey}}" />
             <TextBlock Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
         </DockPanel>
-
-        <Border Grid.Row="1" Background="{StaticResource FCodeMaidGray}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-
-                <CheckBox Content="_Remember this next time?" Foreground="White" Margin="10" VerticalAlignment="Center"
-                          IsChecked="{Binding Remember}" Visibility="{Binding CanRemember, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}" />
-
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button Content="_Yes" Command="{Binding SetDialogResultCommand}" CommandParameter="True" Style="{StaticResource ButtonDialog}" />
-                    <Button x:Name="noButton" Content="_No" Command="{Binding SetDialogResultCommand}" CommandParameter="False" Style="{StaticResource ButtonDialog}" IsCancel="True" />
-                </StackPanel>
-            </Grid>
-        </Border>
-    </Grid>
+    </DockPanel>
 </platformUI:DialogWindow>

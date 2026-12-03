@@ -386,8 +386,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             ThreadHelper.ThrowIfNotOnUIThread();
 
-            var startPosition = GetSnapshotPositionForTextPoint(textSnapshot, selection.AnchorPoint);
-            var endPosition = GetSnapshotPositionForTextPoint(textSnapshot, selection.ActivePoint);
+            int startPosition = GetSnapshotPositionForTextPoint(textSnapshot, selection.AnchorPoint);
+            int endPosition = GetSnapshotPositionForTextPoint(textSnapshot, selection.ActivePoint);
 
             if (startPosition <= endPosition)
             {
@@ -411,8 +411,8 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             ThreadHelper.ThrowIfNotOnUIThread();
 
-            var startPosition = GetSnapshotPositionForTextPoint(textSnapshot, startPoint);
-            var endPosition = GetSnapshotPositionForTextPoint(textSnapshot, endPoint);
+            int startPosition = GetSnapshotPositionForTextPoint(textSnapshot, startPoint);
+            int endPosition = GetSnapshotPositionForTextPoint(textSnapshot, endPoint);
 
             if (startPosition <= endPosition)
             {
@@ -448,7 +448,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
               filePath,
               Guid.Empty,
               out var _,
-              out var _,
+              out uint _,
               out windowFrame))
             {
                 IVsTextView view = VsShellUtilities.GetTextView(windowFrame);

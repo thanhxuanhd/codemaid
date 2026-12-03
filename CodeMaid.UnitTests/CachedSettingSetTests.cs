@@ -30,10 +30,9 @@ namespace SteveCadwallader.CodeMaid.UnitTests
                x =>
                {
                    _parseCount++;
-                   return x.Split(new[] { "||" }, StringSplitOptions.RemoveEmptyEntries)
+                   return [.. x.Split(["||"], StringSplitOptions.RemoveEmptyEntries)
                            .Select(y => y.Trim().ToLower())
-                           .Where(z => !string.IsNullOrEmpty(z))
-                           .ToList();
+                           .Where(z => !string.IsNullOrEmpty(z))];
                });
 
             Assert.AreEqual(0, _lookupCount);
@@ -77,7 +76,7 @@ namespace SteveCadwallader.CodeMaid.UnitTests
             Assert.AreEqual(1, _parseCount);
 
             var cleanupExclusion2 = new List<string>(cleanupExclusions) { ".*Test.*" };
-            var serializedCleanupExclusions = string.Join("||", cleanupExclusion2);
+            string serializedCleanupExclusions = string.Join("||", cleanupExclusion2);
 
             Settings.Default.Cleaning_ExclusionExpression = serializedCleanupExclusions;
 

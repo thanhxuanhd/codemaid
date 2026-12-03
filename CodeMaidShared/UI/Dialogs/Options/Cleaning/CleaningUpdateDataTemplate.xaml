@@ -24,10 +24,10 @@
                         <RadioButton Grid.Row="0" GroupName="HeaderMode" Content="Insert" IsChecked="{Binding HeaderUpdateMode, Converter={x:Static converters:EnumToBooleanConverter.Default}, ConverterParameter={x:Static enums:HeaderUpdateMode.Insert}}" ToolTip="Inserts a new header if the one already present is different. If no header is present, the defined header is simply inserted." />
                         <RadioButton Grid.Row="1" GroupName="HeaderMode" Content="Replace" IsChecked="{Binding HeaderUpdateMode, Converter={x:Static converters:EnumToBooleanConverter.Default}, ConverterParameter={x:Static enums:HeaderUpdateMode.Replace}}" ToolTip="Replaces the existing header. If no header is present, the defined header is simply inserted." />
                     </Grid>
-                    <TabControl Margin="0 5">
+                    <TabControl Margin="5" Style="{DynamicResource CodeMaidBorderedTabControlStyle}">
                         <TabItem Header="C#">
                             <StackPanel Orientation="Vertical">
-                                <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderCSharp, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderCSharp, UpdateSourceTrigger=PropertyChanged}" />
                                 <GroupBox Header="Position" Margin="5,0,5,5">
                                     <Grid>
                                         <Grid.RowDefinitions>
@@ -41,49 +41,49 @@
                             </StackPanel>
                         </TabItem>
                         <TabItem Header="C++">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderCPlusPlus, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderCPlusPlus, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="F#">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderFSharp, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderFSharp, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="VB">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderVisualBasic, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderVisualBasic, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="PHP">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderPHP, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderPHP, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="PowerShell">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderPowerShell, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderPowerShell, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="R">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderR, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderR, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="JSON">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderJSON, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderJSON, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="XAML">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderXAML, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderXAML, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="XML">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderXML, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderXML, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="HTML">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderHTML, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderHTML, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="CSS">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderCSS, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderCSS, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="LESS">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderLESS, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderLESS, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="SCSS">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderSCSS, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderSCSS, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="JavaScript">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderJavaScript, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderJavaScript, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                         <TabItem Header="TypeScript">
-                            <TextBox Style="{DynamicResource TextBoxMultiLine}" Text="{Binding UpdateFileHeaderTypeScript, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox Style="{DynamicResource TextBoxMultiLineBordered}" Text="{Binding UpdateFileHeaderTypeScript, UpdateSourceTrigger=PropertyChanged}" />
                         </TabItem>
                     </TabControl>
                 </StackPanel>

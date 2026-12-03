@@ -1,4 +1,5 @@
-﻿using SteveCadwallader.CodeMaid.Helpers;
+﻿using Microsoft.VisualStudio.PlatformUI;
+using SteveCadwallader.CodeMaid.Helpers;
 using SteveCadwallader.CodeMaid.Model.CodeItems;
 using SteveCadwallader.CodeMaid.Properties;
 using System;
@@ -21,12 +22,12 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         /// <summary>
         /// A default instance of the <see cref="NameParametersToTextBlockConverter" />.
         /// </summary>
-        public static NameParametersToTextBlockConverter Default = new NameParametersToTextBlockConverter();
+        public static NameParametersToTextBlockConverter Default = new();
 
         /// <summary>
         /// An instance of the <see cref="NameParametersToTextBlockConverter" /> for parent items.
         /// </summary>
-        public static NameParametersToTextBlockConverter Parent = new NameParametersToTextBlockConverter
+        public static NameParametersToTextBlockConverter Parent = new()
         {
             FontSize = 14,
             FontStyle = FontStyles.Normal,
@@ -85,7 +86,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
                 return null;
             }
 
-            var textToHighlight = values[1] as string;
+            string textToHighlight = values[1] as string;
             var textBlock = new TextBlock();
 
             textBlock.Inlines.AddRange(CreateInlinesForName(codeItem.Name, textToHighlight));
@@ -138,12 +139,12 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
 
             if (!string.IsNullOrWhiteSpace(textToHighlight))
             {
-                var lastIndexOf = 0;
+                int lastIndexOf = 0;
 
                 while (lastIndexOf >= 0)
                 {
-                    var indexOf = text.IndexOf(textToHighlight, lastIndexOf, StringComparison.InvariantCultureIgnoreCase);
-                    var commonPart = text.Substring(lastIndexOf, indexOf >= 0 ? indexOf - lastIndexOf : text.Length - lastIndexOf);
+                    int indexOf = text.IndexOf(textToHighlight, lastIndexOf, StringComparison.InvariantCultureIgnoreCase);
+                    string commonPart = text.Substring(lastIndexOf, indexOf >= 0 ? indexOf - lastIndexOf : text.Length - lastIndexOf);
 
                     if (commonPart.Length > 0)
                     {
@@ -152,7 +153,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
 
                     if (indexOf >= 0)
                     {
-                        var highlightedPart = text.Substring(indexOf, textToHighlight.Length);
+                        string highlightedPart = text.Substring(indexOf, textToHighlight.Length);
                         var highlightedRun = CreateHighlightedRun(highlightedPart);
                         inlines.Add(highlightedRun);
                     }
@@ -177,7 +178,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         {
             var inlines = new List<Inline>();
 
-            var opener = GetOpeningString(codeItem);
+            string opener = GetOpeningString(codeItem);
             if (opener != null)
             {
                 inlines.Add(CreateItalicRun(opener));
@@ -214,7 +215,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
                 inlines.Add(CreateItalicRun("?"));
             }
 
-            var closer = GetClosingString(codeItem);
+            string closer = GetClosingString(codeItem);
             if (closer != null)
             {
                 inlines.Add(CreateItalicRun(closer));
@@ -232,7 +233,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         {
             var inlines = new List<Inline>();
 
-            var formattedTypeString = TypeFormatHelper.Format(codeItemElement.TypeString);
+            string formattedTypeString = TypeFormatHelper.Format(codeItemElement.TypeString);
             if (!string.IsNullOrWhiteSpace(formattedTypeString))
             {
                 inlines.Add(CreateTypeRun(" : "));
@@ -269,8 +270,8 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         {
             var run = CreateRun(text);
 
-            run.SetResourceReference(TextElement.BackgroundProperty, "BGItemHighlight");
-            run.SetResourceReference(TextElement.ForegroundProperty, "FGItemHighlight");
+            run.SetResourceReference(TextElement.BackgroundProperty, TreeViewColors.HighlightedSpanBrushKey);
+            run.SetResourceReference(TextElement.ForegroundProperty, TreeViewColors.HighlightedSpanTextBrushKey);
 
             return run;
         }
@@ -298,7 +299,7 @@ namespace SteveCadwallader.CodeMaid.UI.Converters
         {
             var run = CreateItalicRun(text);
 
-            run.SetResourceReference(TextElement.ForegroundProperty, "FGType");
+            run.SetResourceReference(TextElement.ForegroundProperty, TreeViewColors.ItemAdornmentTextBrushKey);
 
             return run;
         }

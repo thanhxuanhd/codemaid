@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vsui="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0"
+        xmlns:vsshell="clr-namespace:Microsoft.VisualStudio.Shell;assembly=Microsoft.VisualStudio.Shell.15.0">
+    <!--
+        Keyed styles shared by CodeMaid dialogs. Merged automatically by ui:VsTheme.UseVsTheme;
+        reference them with DynamicResource. All colors are VS theme resources.
+    -->
+
+    <!-- Large heading at the top of a dialog. -->
+    <Style x:Key="CodeMaidDialogHeadingStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.HeaderTextBrushKey}}" />
+        <Setter Property="FontSize" Value="{DynamicResource {x:Static vsshell:VsFonts.Environment155PercentFontSizeKey}}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Secondary heading, e.g. the title of the selected options page. -->
+    <Style x:Key="CodeMaidDialogSubheadingStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.HeaderTextBrushKey}}" />
+        <Setter Property="FontSize" Value="{DynamicResource {x:Static vsshell:VsFonts.Environment122PercentFontSizeKey}}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!--
+        Options page title. Visual Studio Tools > Options keeps all setting text at the environment
+        font size (setting names semibold, descriptions in the secondary text color), so only the
+        page title steps up, to the guideline section header size: 122%, semibold.
+        The secondary text style (CodeMaidSecondaryTextStyle) is added by VsTheme in code, because
+        its Visual Studio 2026 color key is resolved at runtime.
+    -->
+    <Style x:Key="CodeMaidOptionsPageTitleStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.HeaderTextBrushKey}}" />
+        <Setter Property="FontSize" Value="{DynamicResource {x:Static vsshell:VsFonts.Environment122PercentFontSizeKey}}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Footer area holding the dialog buttons. -->
+    <Style x:Key="CodeMaidDialogFooterStyle" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.WizardFooterBrushKey}}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.SectionDividerBrushKey}}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.WindowPanelTextBrushKey}}" />
+    </Style>
+
+    <!-- A thin divider line between dialog sections. -->
+    <Style x:Key="CodeMaidDialogDividerStyle" TargetType="{x:Type Border}">
+        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.SectionDividerBrushKey}}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+</ResourceDictionary>

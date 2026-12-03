@@ -59,7 +59,7 @@
                     <TextBlock Text="{x:Static p:Resources.RegularExpressionsThatMatchPathNamesToExcludeExResxOrLib}" Margin="5,5,5,0" />
                     <TextBox Style="{DynamicResource TextBoxMultiLine}"
                              Text="{Binding ExclusionExpression, Converter={x:Static cnv:StringReplaceConverter.DoublePipeToNewLine}, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock FontStyle="Italic" Text="{x:Static p:Resources.PlaceEachRegularExpressionOnASeparateLine}" />
+                    <TextBlock Style="{DynamicResource CodeMaidOptionsHintTextStyle}" Text="{x:Static p:Resources.PlaceEachRegularExpressionOnASeparateLine}" />
                 </StackPanel>
             </GroupBox>
 
@@ -68,7 +68,7 @@
                     <TextBlock Text="{x:Static p:Resources.RegularExpressionsThatMatchPathNamesToIncludeExResxOrLib}" Margin="5,5,5,0" />
                     <TextBox Style="{DynamicResource TextBoxMultiLine}"
                              Text="{Binding InclusionExpression, Converter={x:Static cnv:StringReplaceConverter.DoublePipeToNewLine}, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock FontStyle="Italic" Text="{x:Static p:Resources.PlaceEachRegularExpressionOnASeparateLine}" />
+                    <TextBlock Style="{DynamicResource CodeMaidOptionsHintTextStyle}" Text="{x:Static p:Resources.PlaceEachRegularExpressionOnASeparateLine}" />
                 </StackPanel>
             </GroupBox>
         </StackPanel>

@@ -1,11 +1,11 @@
-﻿using System;
+﻿using Microsoft.Xaml.Behaviors;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Interactivity;
 
 namespace SteveCadwallader.CodeMaid.UI
 {
@@ -242,7 +242,7 @@ namespace SteveCadwallader.CodeMaid.UI
                     return;
                 }
 
-                var isBetweenAnchors = false;
+                bool isBetweenAnchors = false;
                 var items = DeSelectAll();
 
                 foreach (var item in items)
@@ -375,7 +375,7 @@ namespace SteveCadwallader.CodeMaid.UI
             int index = items.IndexOf(item);
             if (index >= 0)
             {
-                var relativeIndex = index + relativePosition;
+                int relativeIndex = index + relativePosition;
                 if (relativeIndex >= 0 && relativeIndex < items.Count)
                 {
                     return items[relativeIndex];

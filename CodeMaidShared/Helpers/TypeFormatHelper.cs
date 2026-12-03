@@ -16,7 +16,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             if (string.IsNullOrEmpty(input)) return input;
 
-            var result = Regex.Replace(input, @"[^ \t,<>\[\]]*\.", string.Empty);
+            string result = Regex.Replace(input, @"[^ \t,<>\[\]]*\.", string.Empty);
 
             return result;
         }

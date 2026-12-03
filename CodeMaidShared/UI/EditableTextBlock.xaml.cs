@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualStudio.Shell;
+using System;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Input;
@@ -66,12 +67,13 @@ namespace SteveCadwallader.CodeMaid.UI
                 // Store a copy of the original text.
                 editableTextBlock._originalValue = editableTextBlock.Text;
 
-                // Focus and select all of the text.
-                editableTextBlock.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+                // Focus and select all of the text, once the double-click that started editing
+                // has been handled (otherwise the list item it bubbles to takes the focus back).
+                UIThreadHelper.Post(ThreadHelper.JoinableTaskFactory, editableTextBlock.Dispatcher, DispatcherPriority.Input, () =>
                 {
                     editableTextBlock.TextBox.Focus();
                     editableTextBlock.TextBox.SelectAll();
-                }));
+                }, "CodeMaid/EditableTextBlock/BeginEdit");
             }
         }
 

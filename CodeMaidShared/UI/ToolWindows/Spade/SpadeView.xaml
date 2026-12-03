@@ -3,26 +3,39 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d"
-        xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:local="clr-namespace:SteveCadwallader.CodeMaid.UI.ToolWindows.Spade"
         xmlns:cnv="clr-namespace:SteveCadwallader.CodeMaid.UI.Converters"
         xmlns:ui="clr-namespace:SteveCadwallader.CodeMaid.UI"
         xmlns:p="clr-namespace:SteveCadwallader.CodeMaid.Properties"
+        xmlns:vsui="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0"
+        xmlns:vsshell="clr-namespace:Microsoft.VisualStudio.Shell;assembly=Microsoft.VisualStudio.Shell.15.0"
+        xmlns:theming="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Imaging"
         d:DataContext="{d:DesignInstance local:SpadeViewModel, IsDesignTimeCreatable=True}"
         PreviewMouseDown="OnPreviewMouseDown" PreviewMouseWheel="OnPreviewMouseWheel"
-        Background="{DynamicResource FWindow}" Foreground="{DynamicResource FGWindow}">
+        Background="{DynamicResource {x:Static vsui:TreeViewColors.BackgroundBrushKey}}"
+        Foreground="{DynamicResource {x:Static vsui:TreeViewColors.BackgroundTextBrushKey}}"
+        theming:ImageThemingUtilities.ImageBackgroundColor="{DynamicResource {x:Static vsui:TreeViewColors.BackgroundColorKey}}">
+    <!--
+        All colors are Visual Studio theme resources (tree view, tooltip and environment colors),
+        so Spade follows the active VS color theme and updates live when the theme changes.
+    -->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/UI/Themes/CodeMaidCoreTheme.xaml" />
+                <ResourceDictionary Source="/UI/Themes/CodeMaidTheme.xaml" />
                 <ResourceDictionary Source="CodeItemTemplates.xaml" />
                 <ResourceDictionary Source="CodeItemToolTipTemplates.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <ToolTip x:Key="TreeViewItemToolTip" OverridesDefaultStyle="True" Placement="Left">
+            <ToolTip x:Key="TreeViewItemToolTip" OverridesDefaultStyle="True" Placement="Left" HasDropShadow="True">
                 <ToolTip.Template>
                     <ControlTemplate TargetType="{x:Type ToolTip}">
-                        <Border Background="White" BorderBrush="DimGray" BorderThickness="1" CornerRadius="2" Padding="7,5" TextElement.Foreground="Black">
+                        <Border Background="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipBrushKey}}"
+                                BorderBrush="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipBorderBrushKey}}"
+                                BorderThickness="1" Padding="8,6"
+                                TextElement.Foreground="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipTextBrushKey}}"
+                                theming:ImageThemingUtilities.ImageBackgroundColor="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipColorKey}}">
                             <ContentPresenter Content="{Binding}">
                                 <ContentPresenter.ContentTemplateSelector>
                                     <local:CodeItemToolTipTemplateSelector
@@ -42,8 +55,12 @@
                 </ToolTip.Template>
             </ToolTip>
 
-            <Style x:Key="SpadeTreeViewItemContainerStyle" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource TreeViewItemContainerStyle}">
-                <Setter Property="Foreground" Value="{DynamicResource FGWindow}" />
+            <Style x:Key="SpadeTreeViewItemContainerStyle" TargetType="{x:Type TreeViewItem}">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.BackgroundTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="4,2,10,2" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
                 <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay, FallbackValue=True}" />
                 <Setter Property="ToolTip" Value="{StaticResource TreeViewItemToolTip}" />
                 <Setter Property="ToolTipService.ShowDuration" Value="600000" />
@@ -52,59 +69,71 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type TreeViewItem}">
-                            <Border BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}">
-                                <DockPanel>
-                                    <Border x:Name="PART_HeaderBorder" DockPanel.Dock="Top" AllowDrop="True"
-                                            Background="{TemplateBinding Background}" BorderBrush="{DynamicResource FWindow}"
-                                            BorderThickness="0,0,0,2" Cursor="Hand"
-                                            DragEnter="OnTreeViewItemHeaderDragEvent"
-                                            DragOver="OnTreeViewItemHeaderDragEvent"
-                                            DragLeave="OnTreeViewItemHeaderDragLeave" Drop="OnTreeViewItemHeaderDrop"
-                                            Mouse.MouseDown="OnTreeViewItemHeaderMouseDown"
-                                            Mouse.MouseMove="OnTreeViewItemHeaderMouseMove"
-                                            Mouse.MouseUp="OnTreeViewItemHeaderMouseUp">
-                                        <Grid>
-                                            <DockPanel Margin="{TemplateBinding Padding}">
-                                                <ToggleButton x:Name="expander" ClickMode="Press"
-                                                              IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
-                                                              Style="{StaticResource TreeViewItemToggleButton}" />
+                            <DockPanel>
+                                <Border x:Name="PART_HeaderBorder" DockPanel.Dock="Top" AllowDrop="True"
+                                        Margin="0,0,0,1"
+                                        Background="{TemplateBinding Background}"
+                                        TextElement.Foreground="{TemplateBinding Foreground}"
+                                        DragEnter="OnTreeViewItemHeaderDragEvent"
+                                        DragOver="OnTreeViewItemHeaderDragEvent"
+                                        DragLeave="OnTreeViewItemHeaderDragLeave" Drop="OnTreeViewItemHeaderDrop"
+                                        Mouse.MouseDown="OnTreeViewItemHeaderMouseDown"
+                                        Mouse.MouseMove="OnTreeViewItemHeaderMouseMove"
+                                        Mouse.MouseUp="OnTreeViewItemHeaderMouseUp">
+                                    <Grid>
+                                        <DockPanel Margin="{TemplateBinding Padding}">
+                                            <ToggleButton x:Name="expander" ClickMode="Press"
+                                                          IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                                          Style="{StaticResource TreeViewItemToggleButton}" />
 
-                                                <ContentPresenter x:Name="PART_Header" ContentSource="Header" />
-                                            </DockPanel>
+                                            <ContentPresenter x:Name="PART_Header" ContentSource="Header" />
+                                        </DockPanel>
 
-                                            <Border x:Name="focusCue" SnapsToDevicePixels="True" Visibility="Collapsed">
-                                                <Rectangle Stroke="{StaticResource FCodeMaidGreen}" StrokeThickness="1" StrokeDashArray="4 4" />
-                                            </Border>
+                                        <!-- Keyboard focus indicator. -->
+                                        <Rectangle x:Name="focusCue" SnapsToDevicePixels="True" Visibility="Collapsed"
+                                                   Stroke="{DynamicResource {x:Static vsui:TreeViewColors.FocusVisualBorderBrushKey}}"
+                                                   StrokeThickness="1" StrokeDashArray="1 2" />
 
-                                            <Border x:Name="dropTargetCue" BorderBrush="{StaticResource FCodeMaidGreen}"
-                                                    SnapsToDevicePixels="True" Visibility="Collapsed" />
-                                        </Grid>
-                                    </Border>
+                                        <!-- Drag and drop insertion indicator. -->
+                                        <Border x:Name="dropTargetCue" SnapsToDevicePixels="True" Visibility="Collapsed"
+                                                BorderBrush="{DynamicResource {x:Static vsui:TreeViewColors.DragDropInsertionArrowBrushKey}}" />
+                                    </Grid>
+                                </Border>
 
-                                    <ItemsPresenter x:Name="ItemsHost" Margin="{Binding Digging_IndentationMargin, Source={x:Static p:Settings.Default}, Converter={x:Static cnv:IntToThicknessConverter.LeftOnly}, ConverterParameter='0,2,0,0'}" />
-                                </DockPanel>
-                            </Border>
+                                <ItemsPresenter x:Name="ItemsHost" Margin="{Binding Digging_IndentationMargin, Source={x:Static p:Settings.Default}, Converter={x:Static cnv:IntToThicknessConverter.LeftOnly}, ConverterParameter='0,1,0,0'}" />
+                            </DockPanel>
 
+                            <!-- Later triggers win: hover, then selection, then drag feedback. -->
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsExpanded" Value="False">
                                     <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                                 <Trigger Property="HasItems" Value="False">
-                                    <Setter TargetName="expander" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="expander" Property="Visibility" Value="Hidden" />
                                     <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
-                                    <Setter Property="Background" Value="Transparent" />
-                                    <Setter Property="BorderThickness" Value="0" />
-                                </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True">
-                                    <Setter TargetName="focusCue" Property="Visibility" Value="Visible" />
-                                </Trigger>
-                                <Trigger Property="ui:TreeViewMultipleSelectionBehavior.IsItemSelected" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource FItemHighlight}" />
                                 </Trigger>
                                 <Trigger SourceName="PART_HeaderBorder" Property="IsMouseOver" Value="True">
-                                    <Setter Property="Background" Value="{DynamicResource FItemHighlight}" />
-                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Setter Property="Background" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.ListItemMouseOverBrushKey}}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:ThemedDialogColors.ListItemMouseOverTextBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="ui:TreeViewMultipleSelectionBehavior.IsItemSelected" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemInactiveBrushKey}}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemInactiveTextBrushKey}}" />
+                                    <Setter TargetName="expander" Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemInactiveGlyphBrushKey}}" />
+                                    <Setter TargetName="PART_HeaderBorder" Property="theming:ImageThemingUtilities.ImageBackgroundColor" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemInactiveColorKey}}" />
+                                </Trigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding (ui:TreeViewMultipleSelectionBehavior.IsItemSelected), RelativeSource={RelativeSource Self}}" Value="True" />
+                                        <Condition Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type TreeView}}}" Value="True" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Background" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemActiveBrushKey}}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemActiveTextBrushKey}}" />
+                                    <Setter TargetName="expander" Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemActiveGlyphBrushKey}}" />
+                                    <Setter TargetName="PART_HeaderBorder" Property="theming:ImageThemingUtilities.ImageBackgroundColor" Value="{DynamicResource {x:Static vsui:TreeViewColors.SelectedItemActiveColorKey}}" />
+                                </MultiDataTrigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="focusCue" Property="Visibility" Value="Visible" />
                                 </Trigger>
                                 <Trigger Property="ui:DragDropAttachedProperties.IsBeingDragged" Value="True">
                                     <Setter Property="Opacity" Value="0.5" />
@@ -112,19 +141,20 @@
                                 <Trigger Property="ui:DragDropAttachedProperties.IsDropAboveTarget" Value="True">
                                     <Setter TargetName="dropTargetCue" Property="Visibility" Value="Visible" />
                                     <Setter TargetName="dropTargetCue" Property="VerticalAlignment" Value="Top" />
-                                    <Setter TargetName="dropTargetCue" Property="BorderThickness" Value="0,1,0,0" />
+                                    <Setter TargetName="dropTargetCue" Property="BorderThickness" Value="0,2,0,0" />
                                     <Setter TargetName="dropTargetCue" Property="Margin" Value="0,-1,0,0" />
                                 </Trigger>
                                 <Trigger Property="ui:DragDropAttachedProperties.IsDropBelowTarget" Value="True">
                                     <Setter TargetName="dropTargetCue" Property="Visibility" Value="Visible" />
                                     <Setter TargetName="dropTargetCue" Property="VerticalAlignment" Value="Bottom" />
-                                    <Setter TargetName="dropTargetCue" Property="BorderThickness" Value="0,0,0,1" />
+                                    <Setter TargetName="dropTargetCue" Property="BorderThickness" Value="0,0,0,2" />
                                     <Setter TargetName="dropTargetCue" Property="Margin" Value="0,0,0,-2" />
                                 </Trigger>
                                 <Trigger Property="ui:DragDropAttachedProperties.IsDropOnTarget" Value="True">
-                                    <Setter TargetName="dropTargetCue" Property="Visibility" Value="Visible" />
-                                    <Setter TargetName="dropTargetCue" Property="BorderThickness" Value="1" />
-                                    <Setter TargetName="dropTargetCue" Property="Margin" Value="0,-1,0,-2" />
+                                    <Setter Property="Background" Value="{DynamicResource {x:Static vsui:TreeViewColors.DragOverItemBrushKey}}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.DragOverItemTextBrushKey}}" />
+                                    <Setter TargetName="expander" Property="Foreground" Value="{DynamicResource {x:Static vsui:TreeViewColors.DragOverItemGlyphBrushKey}}" />
+                                    <Setter TargetName="PART_HeaderBorder" Property="theming:ImageThemingUtilities.ImageBackgroundColor" Value="{DynamicResource {x:Static vsui:TreeViewColors.DragOverItemColorKey}}" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -135,7 +165,32 @@
     </UserControl.Resources>
 
     <Grid TextElement.FontFamily="{Binding General_Font, Source={x:Static p:Settings.Default}}">
-        <TreeView x:Name="treeView" BorderThickness="0" ItemsSource="{Binding OrganizedCodeItems}"
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Busy indicator along the top edge, like other VS tool windows. -->
+        <Border Height="2">
+            <Border.Style>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="Visibility" Value="Hidden" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding IsRefreshing}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <ProgressBar Style="{DynamicResource {x:Static vsshell:VsResourceKeys.ProgressBarStyleKey}}"
+                         IsIndeterminate="{Binding IsVisible, RelativeSource={RelativeSource Self}}" />
+        </Border>
+
+        <TreeView x:Name="treeView" Grid.Row="1" BorderThickness="0" Padding="0"
+                  ItemsSource="{Binding OrganizedCodeItems}"
                   ItemContainerStyle="{StaticResource SpadeTreeViewItemContainerStyle}"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.CanContentScroll="True"
@@ -146,6 +201,18 @@
             <i:Interaction.Behaviors>
                 <ui:TreeViewMultipleSelectionBehavior SelectedItems="{Binding SelectedItems}" />
             </i:Interaction.Behaviors>
+            <TreeView.Style>
+                <Style TargetType="{x:Type TreeView}">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Style.Triggers>
+                        <!-- Dim and block input while the code model is being rebuilt. -->
+                        <DataTrigger Binding="{Binding IsRefreshing}" Value="True">
+                            <Setter Property="Opacity" Value="0.4" />
+                            <Setter Property="IsHitTestVisible" Value="False" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TreeView.Style>
             <TreeView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <VirtualizingStackPanel IsVirtualizing="True" IsVirtualizingWhenGrouping="True" VirtualizationMode="Recycling">
@@ -168,38 +235,39 @@
             </TreeView.ItemTemplateSelector>
         </TreeView>
 
-        <Border Background="{DynamicResource FOverlay}"
-                Visibility="{Binding IsRefreshing, Converter={x:Static cnv:BooleanToVisibilityConverter.Default}}" />
-
-        <ContentControl Content="{Binding}" Focusable="False" VerticalAlignment="Center">
-            <ContentControl.ContentTemplate>
-                <DataTemplate>
-                    <Border x:Name="outerBorder"
-                            Background="{DynamicResource FWindow}"
-                            BorderBrush="{StaticResource FCodeMaidGreen}"
-                            BorderThickness="0" Margin="1,0" Padding="0,5" Visibility="Collapsed">
-                        <StackPanel HorizontalAlignment="Center">
-                            <local:RadialProgressBar Width="80" Height="80" Margin="5" />
-                            <TextBlock x:Name="stateLabel" FontSize="14" FontStyle="Italic"
-                                    Foreground="{StaticResource FCodeMaidGray}" />
-                            <TextBlock FontSize="16"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource FCodeMaidGreen}"
-                                       Text="{Binding Document.Name}" />
-                        </StackPanel>
-                    </Border>
-                    <DataTemplate.Triggers>
+        <!-- Status shown while a document is loading or refreshing. -->
+        <StackPanel Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12">
+            <StackPanel.Style>
+                <Style TargetType="{x:Type StackPanel}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
                         <DataTrigger Binding="{Binding IsLoading}" Value="True">
-                            <Setter TargetName="outerBorder" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="stateLabel" Property="Text" Value="{x:Static p:Resources.Loading}" />
+                            <Setter Property="Visibility" Value="Visible" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsRefreshing}" Value="True">
-                            <Setter TargetName="outerBorder" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="stateLabel" Property="Text" Value="{x:Static p:Resources.Refreshing}" />
+                            <Setter Property="Visibility" Value="Visible" />
                         </DataTrigger>
-                    </DataTemplate.Triggers>
-                </DataTemplate>
-            </ContentControl.ContentTemplate>
-        </ContentControl>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+
+            <TextBlock HorizontalAlignment="Center" FontStyle="Italic"
+                       Foreground="{DynamicResource {x:Static vsui:TreeViewColors.ItemAdornmentTextBrushKey}}">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                <Setter Property="Text" Value="{x:Static p:Resources.Loading}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsRefreshing}" Value="True">
+                                <Setter Property="Text" Value="{x:Static p:Resources.Refreshing}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock HorizontalAlignment="Center" Margin="0,2,0,0" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                       Text="{Binding Document.Name}" />
+        </StackPanel>
     </Grid>
 </UserControl>

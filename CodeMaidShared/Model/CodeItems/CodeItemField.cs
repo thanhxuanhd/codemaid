@@ -65,9 +65,9 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
         {
             base.LoadLazyInitializedValues();
 
-            var ic = IsConstant;
-            var ie = IsEnumItem;
-            var isro = IsReadOnly;
+            bool ic = IsConstant;
+            bool ie = IsEnumItem;
+            bool isro = IsReadOnly;
         }
 
         #endregion BaseCodeItem Overrides

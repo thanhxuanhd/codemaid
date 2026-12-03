@@ -20,7 +20,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
 
                 case CodeLanguage.VisualBasic:
                     // Remove the leading/trailing double quote character.
-                    var text = regionText.Substring(8).Trim();
+                    string text = regionText.Substring(8).Trim();
                     text = text.Substring(1, text.Length - 2);
                     return text;
 

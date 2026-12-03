@@ -54,12 +54,12 @@ namespace SteveCadwallader.CodeMaid.Helpers
         /// <summary>
         /// Gets an enumerable set of all of the settings.
         /// </summary>
-        public static IEnumerable<MemberTypeSetting> AllSettings => new[]
-        {
+        public static IEnumerable<MemberTypeSetting> AllSettings =>
+        [
             ClassSettings, ConstructorSettings, DelegateSettings, DestructorSettings,
             EnumSettings, EventSettings, FieldSettings, IndexerSettings,
             InterfaceSettings, MethodSettings, PropertySettings, StructSettings
-        };
+        ];
 
         /// <summary>
         /// Gets the settings associated with the <see cref="KindCodeItem.Class"/> type.

@@ -40,7 +40,7 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
         {
             base.LoadLazyInitializedValues();
 
-            var ns = Namespace;
+            string ns = Namespace;
         }
 
         #endregion BaseCodeItem Overrides

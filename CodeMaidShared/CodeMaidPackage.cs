@@ -10,6 +10,7 @@ using SteveCadwallader.CodeMaid.Model;
 using SteveCadwallader.CodeMaid.Properties;
 using SteveCadwallader.CodeMaid.UI;
 using SteveCadwallader.CodeMaid.UI.ToolWindows.BuildProgress;
+using SteveCadwallader.CodeMaid.UI.ToolWindows.Options;
 using SteveCadwallader.CodeMaid.UI.ToolWindows.Spade;
 using System;
 using System.Diagnostics;
@@ -20,7 +21,6 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 using Task = System.Threading.Tasks.Task;
-using VSColorTheme = Microsoft.VisualStudio.PlatformUI.VSColorTheme;
 
 namespace SteveCadwallader.CodeMaid
 {
@@ -48,6 +48,7 @@ namespace SteveCadwallader.CodeMaid
     [ProvideMenuResource("Menus.ctmenu", 1)] // This attribute is needed to let the shell know that this package exposes some menus.
     [ProvideToolWindow(typeof(BuildProgressToolWindow), MultiInstances = false, Height = 40, Width = 500, Style = VsDockStyle.Tabbed, Orientation = ToolWindowOrientation.Bottom, Window = EnvDTE.Constants.vsWindowKindMainWindow)]
     [ProvideToolWindow(typeof(SpadeToolWindow), MultiInstances = false, Style = VsDockStyle.Tabbed, Orientation = ToolWindowOrientation.Left, Window = EnvDTE.Constants.vsWindowKindSolutionExplorer)]
+    [ProvideToolWindow(typeof(OptionsToolWindow), MultiInstances = false, Style = VsDockStyle.MDI, Transient = true)] // CodeMaid Options, shown as a document tab.
     [Guid(PackageGuids.GuidCodeMaidPackageString)] // Package unique GUID.
     public sealed class CodeMaidPackage : AsyncPackage
     {
@@ -70,11 +71,6 @@ namespace SteveCadwallader.CodeMaid
         /// The Spade tool window.
         /// </summary>
         private SpadeToolWindow _spade;
-
-        /// <summary>
-        /// The theme manager.
-        /// </summary>
-        private ThemeManager _themeManager;
 
         /// <summary>
         /// Fully initialized package instance.
@@ -165,10 +161,22 @@ namespace SteveCadwallader.CodeMaid
         public SettingsMonitor<Settings> SettingsMonitor { get; private set; }
 
         /// <summary>
+        /// Gets the CodeMaid Options document tab, creating it if necessary.
+        /// </summary>
+        public OptionsToolWindow OptionsForceLoad =>
+            FindToolWindow(typeof(OptionsToolWindow), 0, true) as OptionsToolWindow;
+
+        /// <summary>
         /// Gets the Spade tool window, if it already exists.
         /// </summary>
-        public SpadeToolWindow Spade =>
-            _spade ?? (_spade = (FindToolWindow(typeof(SpadeToolWindow), 0, false) as SpadeToolWindow));
+        /// <remarks>
+        /// The Spade tool window registers itself once it has been created (see <see
+        /// cref="RegisterSpade" />). This intentionally does not call FindToolWindow: command status
+        /// queries for Spade's toolbar fire while the tool window is still being created, and
+        /// re-entering FindToolWindow at that point throws an InvalidOperationException from the
+        /// MPF's AsyncLazy ("The value factory has called for the value on the same instance").
+        /// </remarks>
+        public SpadeToolWindow Spade => _spade;
 
         /// <summary>
         /// Gets the Spade tool window, creating it if necessary.
@@ -177,9 +185,22 @@ namespace SteveCadwallader.CodeMaid
             _spade ?? (_spade = (FindToolWindow(typeof(SpadeToolWindow), 0, true) as SpadeToolWindow));
 
         /// <summary>
-        /// Gets the theme manager.
+        /// Registers the Spade tool window once it has been created.
         /// </summary>
-        public ThemeManager ThemeManager => _themeManager ?? (_themeManager = ThemeManager.GetInstance(this));
+        /// <param name="spade">The Spade tool window.</param>
+        internal void RegisterSpade(SpadeToolWindow spade) => _spade = spade;
+
+        /// <summary>
+        /// Unregisters the Spade tool window when it is disposed.
+        /// </summary>
+        /// <param name="spade">The Spade tool window.</param>
+        internal void UnregisterSpade(SpadeToolWindow spade)
+        {
+            if (ReferenceEquals(_spade, spade))
+            {
+                _spade = null;
+            }
+        }
 
         /// <summary>
         /// Initialization of the package; this method is called right after the package is sited, so
@@ -282,8 +303,6 @@ namespace SteveCadwallader.CodeMaid
         {
             var codeModelManager = CodeModelManager.GetInstance(this);
             var settingsContextHelper = SettingsContextHelper.GetInstance(this);
-
-            VSColorTheme.ThemeChanged += _ => ThemeManager.ApplyTheme();
 
             await BuildProgressEventListener.InitializeAsync(this);
             BuildProgressEventListener.Instance.BuildBegin += BuildProgressToolWindowCommand.Instance.OnBuildBegin;

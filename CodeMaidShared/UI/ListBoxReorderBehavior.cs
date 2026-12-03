@@ -1,4 +1,5 @@
-﻿using SteveCadwallader.CodeMaid.UI.Enumerations;
+﻿using Microsoft.Xaml.Behaviors;
+using SteveCadwallader.CodeMaid.UI.Enumerations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,7 +7,6 @@ using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Interactivity;
 
 namespace SteveCadwallader.CodeMaid.UI
 {
@@ -150,8 +150,8 @@ namespace SteveCadwallader.CodeMaid.UI
             var target = FindParentListBoxItem(e.OriginalSource);
             if (target != null && e.Data.GetDataPresent(typeof(object)))
             {
-                var sourceData = e.Data.GetData(typeof(object));
-                var targetData = target.DataContext;
+                object sourceData = e.Data.GetData(typeof(object));
+                object targetData = target.DataContext;
 
                 if (sourceData != null && targetData != null && sourceData != targetData)
                 {
@@ -215,16 +215,16 @@ namespace SteveCadwallader.CodeMaid.UI
             var target = FindParentListBoxItem(e.OriginalSource);
             if (target == null) return;
 
-            var sourceData = e.Data.GetData(typeof(object));
-            var targetData = target.DataContext;
+            object sourceData = e.Data.GetData(typeof(object));
+            object targetData = target.DataContext;
 
             if (sourceData == null || targetData == null || sourceData == targetData) return;
 
             var collection = AssociatedObject.ItemsSource as ObservableCollection<object>;
             if (collection == null) return;
 
-            var sourceIndex = collection.IndexOf(sourceData);
-            var targetIndex = collection.IndexOf(targetData);
+            int sourceIndex = collection.IndexOf(sourceData);
+            int targetIndex = collection.IndexOf(targetData);
 
             // If the source is in front of the target, offset the target by 1 as the indices will change then the source is removed.
             if (sourceIndex < targetIndex)
@@ -281,7 +281,7 @@ namespace SteveCadwallader.CodeMaid.UI
         private DropPosition GetDropPostion(DragEventArgs e, ListBoxItem target)
         {
             var dropPoint = e.GetPosition(target);
-            var targetHeight = target.ActualHeight;
+            double targetHeight = target.ActualHeight;
 
             if (CanMerge)
             {
@@ -315,7 +315,7 @@ namespace SteveCadwallader.CodeMaid.UI
             var sourceCollection = sourceItem as IList;
             if (sourceCollection != null)
             {
-                foreach (var source in sourceCollection)
+                foreach (object source in sourceCollection)
                 {
                     targetCollection.Add(source);
                 }

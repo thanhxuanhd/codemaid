@@ -60,7 +60,7 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
         {
             base.LoadLazyInitializedValues();
 
-            var ieii = IsExplicitInterfaceImplementation;
+            bool ieii = IsExplicitInterfaceImplementation;
         }
 
         #endregion BaseCodeItem Overrides

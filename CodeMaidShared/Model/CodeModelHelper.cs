@@ -89,7 +89,7 @@ namespace SteveCadwallader.CodeMaid.Model
             if (textDocument != null && textDocument.Selection != null)
             {
                 var cursor = textDocument.GetEditPointAtCursor();
-                var currentLineText = cursor.GetLine();
+                string currentLineText = cursor.GetLine();
 
                 return RegexNullSafe.IsMatch(currentLineText, RegionPattern);
             }
@@ -131,7 +131,7 @@ namespace SteveCadwallader.CodeMaid.Model
             if (IsCodeRegionUnderCursor(textDocument))
             {
                 var regions = RetrieveCodeRegions(textDocument);
-                var currentLine = textDocument.Selection.CurrentLine;
+                int currentLine = textDocument.Selection.CurrentLine;
 
                 return regions.FirstOrDefault(x => x.StartLine == currentLine || x.EndLine == currentLine);
             }

@@ -1,4 +1,4 @@
-using SteveCadwallader.CodeMaid.UI.Dialogs.Options;
+using Microsoft.VisualStudio.Shell;
 using System.Threading.Tasks;
 
 namespace SteveCadwallader.CodeMaid.Integration.Commands
@@ -40,7 +40,9 @@ namespace SteveCadwallader.CodeMaid.Integration.Commands
         {
             base.OnExecute();
 
-            new OptionsWindow { DataContext = new OptionsViewModel(Package) }.ShowModal();
+            ThreadHelper.ThrowIfNotOnUIThread();
+
+            Package.OptionsForceLoad?.Show();
         }
     }
 }

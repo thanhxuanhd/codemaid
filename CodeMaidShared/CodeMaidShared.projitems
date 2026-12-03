@@ -164,7 +164,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\BooleanToVisibilityConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\CodeItemParentHighestComplexityConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\CodeItemParentMemberCountConverter.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\CodeItemToImageConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\CodeItemToMonikerConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\CodeItemToMetadataStringConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\DocCommentToStringConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\EnumDescriptionConverter.cs" />
@@ -175,6 +175,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\NullToBooleanConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\PropertyInfoDescriptionConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\StringReplaceConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\TreeViewItemIndentConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Converters\TypeStringConverter.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\DelegateCommand.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\DependencyObjectExtensions.cs" />
@@ -202,8 +203,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsPageViewModel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsPageViewModelEnumerableExtensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsViewModel.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsWindow.xaml.cs">
-      <DependentUpon>OptionsWindow.xaml</DependentUpon>
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsView.xaml.cs">
+      <DependentUpon>OptionsView.xaml</DependentUpon>
     </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\Progressing\ProgressingViewModel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\Reorganizing\ReorganizingGeneralViewModel.cs" />
@@ -226,24 +227,18 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\Enumerations\DropPosition.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Enumerations\HeaderPosition.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Enumerations\HeaderUpdateMode.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\Enumerations\IconSetMode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Enumerations\NoneEmptyAll.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\Enumerations\ThemeMode.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ListBoxReorderBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\NotifiesOnAttribute.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\ThemeManager.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\BuildProgress\BuildProgressToolWindow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\BuildProgress\BuildProgressView.xaml.cs">
       <DependentUpon>BuildProgressView.xaml</DependentUpon>
     </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\BuildProgress\BuildProgressViewModel.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\CenterConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Options\OptionsToolWindow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\CodeItemTemplateSelector.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\CodeItemToolTipTemplateSelector.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\MemberSearchTask.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\RadialProgressBar.xaml.cs">
-      <DependentUpon>RadialProgressBar.xaml</DependentUpon>
-    </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\SpadeToolWindow.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\SpadeView.xaml.cs">
       <DependentUpon>SpadeView.xaml</DependentUpon>
@@ -251,6 +246,9 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\SpadeViewModel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TreeViewBindableSelectedItemBehavior.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\TreeViewMultipleSelectionBehavior.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\UIThreadHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\SearchHighlighter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\VsTheme.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\WindowAttachedProperties.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -299,7 +297,7 @@
     <Page Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\General\GeneralDataTemplate.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsWindow.xaml">
+    <Page Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\OptionsView.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="$(MSBuildThisFileDirectory)UI\Dialogs\Options\Progressing\ProgressingDataTemplate.xaml">
@@ -326,25 +324,16 @@
     <Page Include="$(MSBuildThisFileDirectory)UI\Dialogs\Prompts\YesNoPromptWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\CodeMaidTheme.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\FluentStyles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\ThemedDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="$(MSBuildThisFileDirectory)UI\EditableTextBlock.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\Buttons.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\CodeMaidCoreTheme.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\CodeMaidDarkTheme.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\CodeMaidLightTheme.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\Colors.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\Themes\TreeViews.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="$(MSBuildThisFileDirectory)UI\ToolWindows\BuildProgress\BuildProgressView.xaml">
@@ -357,9 +346,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\CodeItemToolTipTemplates.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\RadialProgressBar.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="$(MSBuildThisFileDirectory)UI\ToolWindows\Spade\SpadeView.xaml">

@@ -2501,5 +2501,77 @@ namespace SteveCadwallader.CodeMaid.Properties {
                 return ResourceManager.GetString("YouHavePendingChangesDoYouWantToSaveThemBeforeContinuing", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search CodeMaid options.
+        /// </summary>
+        public static string OptionsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("OptionsSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discard changes.
+        /// </summary>
+        public static string DiscardChanges {
+            get {
+                return ResourceManager.GetString("DiscardChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unsaved changes.
+        /// </summary>
+        public static string UnsavedChanges {
+            get {
+                return ResourceManager.GetString("UnsavedChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch to {0}.
+        /// </summary>
+        public static string OptionsSwitchToFormat {
+            get {
+                return ResourceManager.GetString("OptionsSwitchToFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Options will be saved to &apos;{0}&apos;..
+        /// </summary>
+        public static string OptionsWillBeSavedToFormat {
+            get {
+                return ResourceManager.GetString("OptionsWillBeSavedToFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These settings apply only to the current solution and are saved to {0}..
+        /// </summary>
+        public static string OptionsSolutionSettingsNoticeFormat {
+            get {
+                return ResourceManager.GetString("OptionsSolutionSettingsNoticeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No matching options.
+        /// </summary>
+        public static string OptionsNoMatchingPages {
+            get {
+                return ResourceManager.GetString("OptionsNoMatchingPages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sample: AaBbCcXxYyZz 0123456789.
+        /// </summary>
+        public static string FontSample {
+            get {
+                return ResourceManager.GetString("FontSample", resourceCulture);
+            }
+        }
     }
 }

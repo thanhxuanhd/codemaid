@@ -41,7 +41,7 @@ namespace SteveCadwallader.CodeMaid.UI.Dialogs.Options
         /// <param name="optionClass">The class instance for the option property.</param>
         public void CopySettingToOption(Settings settingsClass, object optionClass)
         {
-            var settingValue = SettingProperty.GetValue(settingsClass);
+            object settingValue = SettingProperty.GetValue(settingsClass);
 
             // Special case handling for MemberTypeSetting as operator casts for generics don't work as expected.
             if (typeof(TS) == typeof(string) && typeof(TO) == typeof(MemberTypeSetting))
@@ -70,8 +70,8 @@ namespace SteveCadwallader.CodeMaid.UI.Dialogs.Options
             // Special case handling for MemberTypeSetting as operator casts for generics don't work as expected.
             if (typeof(TS) == typeof(string) && typeof(TO) == typeof(MemberTypeSetting))
             {
-                var optionValue = (string)(MemberTypeSetting)OptionProperty.GetValue(optionClass);
-                var settingValue = (string)SettingProperty.GetValue(settingsClass);
+                string optionValue = (string)(MemberTypeSetting)OptionProperty.GetValue(optionClass);
+                string settingValue = (string)SettingProperty.GetValue(settingsClass);
 
                 if (!EqualityComparer<string>.Default.Equals(optionValue, settingValue))
                 {

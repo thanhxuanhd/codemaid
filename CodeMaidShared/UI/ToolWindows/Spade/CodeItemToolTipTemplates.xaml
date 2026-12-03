@@ -3,7 +3,8 @@
         xmlns:p="clr-namespace:SteveCadwallader.CodeMaid.Properties"
         xmlns:ci="clr-namespace:SteveCadwallader.CodeMaid.Model.CodeItems"
         xmlns:cnv="clr-namespace:SteveCadwallader.CodeMaid.UI.Converters"
-        xmlns:sys="clr-namespace:System;assembly=mscorlib">
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:vsui="clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0">
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="CodeItemBaseTemplates.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -12,7 +13,7 @@
     <Style x:Key="DefaultToolTipTextStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="FontFamily" Value="{Binding General_Font, Source={x:Static p:Settings.Default}}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipTextBrushKey}}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
@@ -22,25 +23,25 @@
 
     <Style x:Key="CommentToolTipTextStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultToolTipTextStyle}">
         <Setter Property="FontStyle" Value="Italic" />
-        <Setter Property="Foreground" Value="#FF008000" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipTextBrushKey}}" />
         <Setter Property="Margin" Value="0,2" />
     </Style>
 
     <Style x:Key="ParameterToolTipStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultToolTipTextStyle}">
         <Setter Property="FontStyle" Value="Italic" />
-        <Setter Property="Foreground" Value="#FF777777" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipHintTextBrushKey}}" />
     </Style>
 
     <Style x:Key="ParameterToolTipTypeStyle" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource ParameterToolTipStyle}">
         <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="Black" />
+        <Setter Property="Foreground" Value="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipTextBrushKey}}" />
     </Style>
 
     <Style x:Key="HeaderedToolTipValue" TargetType="{x:Type HeaderedContentControl}">
         <Setter Property="HeaderTemplate">
             <Setter.Value>
                 <DataTemplate>
-                    <TextBlock Text="{Binding StringFormat='{}{0}: '}" Foreground="#FF777777" />
+                    <TextBlock Text="{Binding StringFormat='{}{0}: '}" Foreground="{DynamicResource {x:Static vsui:EnvironmentColors.ToolTipHintTextBrushKey}}" />
                 </DataTemplate>
             </Setter.Value>
         </Setter>

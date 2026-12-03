@@ -50,7 +50,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             if (context == null) throw new ArgumentNullException(nameof(context));
 
-            var solutionPath = context["SolutionPath"];
+            object solutionPath = context["SolutionPath"];
 
             return solutionPath != null ? Path.Combine(solutionPath.ToString(), SettingsFilename) : null;
         }
@@ -74,10 +74,10 @@ namespace SteveCadwallader.CodeMaid.Helpers
         {
             if (_package.IDE.Solution.IsOpen && !string.IsNullOrWhiteSpace(_package.IDE.Solution.FullName))
             {
-                var solutionPath = Path.GetDirectoryName(_package.IDE.Solution.FullName);
+                string solutionPath = Path.GetDirectoryName(_package.IDE.Solution.FullName);
                 if (!string.IsNullOrWhiteSpace(solutionPath))
                 {
-                    var solutionConfig = Path.Combine(solutionPath, SettingsFilename);
+                    string solutionConfig = Path.Combine(solutionPath, SettingsFilename);
 
                     // Determine if there is a solution-specific settings file or one can be created.
                     if (File.Exists(solutionConfig) || canCreate)

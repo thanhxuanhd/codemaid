@@ -57,9 +57,9 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
 
             var ac = Access;
             var at = Attributes;
-            var dc = DocComment;
-            var isS = IsStatic;
-            var ts = TypeString;
+            string dc = DocComment;
+            bool isS = IsStatic;
+            string ts = TypeString;
         }
 
         /// <summary>
@@ -154,7 +154,7 @@ namespace SteveCadwallader.CodeMaid.Model.CodeItems
         /// <returns>The adjusted starting point.</returns>
         private static EditPoint GetStartPointAdjustedForComments(TextPoint originalPoint)
         {
-            var commentPrefix = CodeCommentHelper.GetCommentPrefix(originalPoint.Parent);
+            string commentPrefix = CodeCommentHelper.GetCommentPrefix(originalPoint.Parent);
             var point = originalPoint.CreateEditPoint();
 
             while (point.Line > 1)

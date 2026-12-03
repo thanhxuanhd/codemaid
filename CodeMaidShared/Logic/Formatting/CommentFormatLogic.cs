@@ -65,10 +65,13 @@ namespace SteveCadwallader.CodeMaid.Logic.Formatting
                 .Set(o =>
                 {
                     o.TabSize = textDocument.TabSize;
-                    o.IgnoreTokens = CodeCommentHelper
-                        .GetTaskListTokens(_package)
-                        .Concat(Settings.Default.Formatting_IgnoreLinesStartingWith.Cast<string>())
-                        .ToArray();
+                    o.IgnoreTokens =
+                    [
+                        .. CodeCommentHelper
+                                                .GetTaskListTokens(_package)
+,
+                        .. Settings.Default.Formatting_IgnoreLinesStartingWith.Cast<string>(),
+                    ];
                 });
 
             while (start.Line <= end.Line)

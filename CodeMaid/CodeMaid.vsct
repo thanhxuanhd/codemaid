@@ -649,6 +649,7 @@
     <!-- These are the tool window guids -->
     <GuidSymbol name="GuidCodeMaidToolWindowBuildProgress" value="{260978c3-582c-487d-ab12-c1fdde07c578}" />
     <GuidSymbol name="GuidCodeMaidToolWindowSpade" value="{75d09b86-471e-4b30-8720-362d13ad0a45}" />
+    <GuidSymbol name="GuidCodeMaidToolWindowOptions" value="{f538763b-92f6-4a1a-b536-8d9422e83d7e}" />
 
     <!-- This is the output pane guid -->
     <GuidSymbol name="GuidCodeMaidOutputPane" value="{4e7ba904-9311-4dd0-abe5-a61c1739780f}" />

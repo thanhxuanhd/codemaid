@@ -56,7 +56,7 @@ namespace SteveCadwallader.CodeMaid.Helpers
             }
             catch (Exception ex)
             {
-                var message = $"{_transactionName}{Resources.WasStopped}";
+                string message = $"{_transactionName}{Resources.WasStopped}";
                 OutputWindowHelper.ExceptionWriteLine(message, ex);
                 _package.IDE.StatusBar.Text = $"{message}{Resources.SeeOutputWindowForMoreDetails}";
 
